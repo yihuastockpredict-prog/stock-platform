@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>美股投研台</title>
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#1c2530;--mute:#667180;--rule:#d9ddd6;--acc:#2b4c7e;--up:#1f8a5b;--down:#c8352f;--warn:#b7791f;--soft:#eef1ec;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#12171d;--card:#1a212a;--ink:#e6eaee;--mute:#93a0ae;--rule:#2c3643;--acc:#8fb1e6;--up:#4cc38a;--down:#ef6a62;--warn:#e0b04f;--soft:#222b36;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:720px;margin:0 auto;padding:16px 14px 40px}h1{font-size:20px;margin:4px 0 2px}.sub{color:var(--mute);font-size:13px;margin:0 0 12px}
+.tabs{display:flex;border-bottom:1px solid var(--rule);margin-bottom:14px}.tabs button{flex:1;padding:10px 4px;border:0;background:none;color:var(--mute);font:inherit;font-weight:600;border-bottom:2px solid transparent;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--acc);border-color:var(--acc)}button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px;margin-bottom:12px}.box h2{font-size:15px;margin:0 0 8px}
+.v{display:flex;justify-content:space-between;align-items:baseline}.big{font-size:24px;font-weight:700}.up{color:var(--up)}.down{color:var(--down)}.mid{color:var(--warn)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.two h3{font-size:13px;margin:0 0 4px}.two ul{margin:0;padding-left:16px;font-size:13px}
+@media(max-width:380px){.two{grid-template-columns:1fr}}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.kv div{background:var(--soft);border-radius:8px;padding:8px 4px}.kv b{display:block;font-size:16px}.kv span{font-size:12px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--rule)}th{color:var(--mute);font-weight:500}.scroll{overflow-x:auto}
+.src{font-size:12px;color:var(--mute);margin-top:6px}.warn{background:var(--soft);border-left:3px solid var(--warn);padding:8px 10px;font-size:13px;color:var(--mute);border-radius:0 6px 6px 0;margin:10px 0}
+.foot{font-size:12px;color:var(--mute);margin-top:20px}
+</style></head><body><main>
+<h1>美股投研台</h1><p class="sub" id="gen">正在读取数据…</p>
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="now">最新预测</button><button role="tab" aria-selected="false" data-t="scan">今日推荐</button><button role="tab" aria-selected="false" data-t="rec">预测记录</button></div>
+<section id="now"></section><section id="scan" hidden></section><section id="rec" hidden></section>
+<p class="foot">本页内容仅供研究参考，不构成投资建议。预测不保证准确，投资有风险，请自行判断并控制仓位。数据来源：SEC EDGAR、Stooq。</p>
+</main>
+<script>
+function E(s){return String(s==null?"—":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var N={bull:["看多","up"],bear:["看空","down"],neutral:["中性","mid"]};
+function pct(x){return x==null?"—":(x>0?"+":"")+x.toFixed(1)+"%"}
+function li(a){return(a||[]).map(function(x){return"<li>"+E(x.text)+"</li>"}).join("")}
+function card(t,r){
+ if(!r.ok)return'<div class="box"><h2>'+E(t)+'</h2><p class="src">本次没有生成：'+E((r.errors||[]).join("；"))+'</p></div>';
+ var n=N[r.direction]||N.neutral,k=r.risk||{};
+ var rk=k.buy_low!=null?'<div class="kv"><div><b>'+E(k.buy_low)+'–'+E(k.buy_high)+'</b><span>买入参考</span></div><div><b>'+E(k.stop)+'</b><span>止损</span></div><div><b>'+E(k.max_position_pct)+'%</b><span>仓位上限</span></div></div>':'<p class="src">'+E(k.note||"")+'　仓位上限 '+E(k.max_position_pct)+'%</p>';
+ var ov=(k.overlap_with&&k.overlap_with.length)?'<div class="warn">自选里还有同板块股票（'+E(k.overlap_with.join("、"))+'），涨跌容易同步，风险会叠加。</div>':'';
+ return'<div class="box"><div class="v"><div><div class="sub" style="margin:0">'+E(t)+'</div><div class="big '+n[1]+'">'+n[0]+'</div></div><div style="text-align:right"><div class="sub" style="margin:0">置信度</div><b>'+Math.round((r.confidence||0)*100)+'%</b></div></div><p>'+E(r.summary)+'</p>'
+ +'<div class="two"><div><h3>看多理由</h3><ul>'+li(r.bull)+'</ul></div><div><h3>看空理由</h3><ul>'+li(r.bear)+'</ul></div></div>'+ov+'<h2 style="margin-top:12px">风险管理</h2>'+rk+'</div>'}
+function scanbox(d){
+ var s=d.scan||[],i=d.scan_info||{};
+ if(!s.length)return'<div class="box"><p class="src">今天没有扫描结果。'+E(i.error||"")+'</p></div>';
+ return'<div class="warn">从候选池中按技术评分选出前五，评分只是相对排序，不是上涨概率。推荐的预测同样会存档并接受回测。本次扫描 '+E(i.scanned)+' 只。</div>'+s.map(function(r){
+  var c=card(r.ticker,r);return r.ok?c.replace('</p><div class="two">','</p><p class="src">技术评分 '+E(r.score)+'；'+E((r.why||[]).join("、"))+'</p><div class="two">'):c}).join("")}
+function stats(r){
+ if(!r||!r.n)return'<div class="box"><h2>五日预测成绩</h2><p class="src">'+E((r&&r.note)||"还没有已验收的预测。预测满五个交易日后才会验收。")+'</p></div>';
+ return'<div class="box"><h2>五日预测成绩</h2><div class="kv"><div><b>'+Math.round(r.hit_rate*100)+'%</b><span>方向命中率</span></div><div><b>'+Math.round(r.baseline_always_bull*100)+'%</b><span>基准：永远看多</span></div><div><b>'+r.n+'</b><span>已验收样本</span></div></div>'
+ +'<p class="src">95% 区间 '+Math.round(r.hit_rate_95ci[0]*100)+'%–'+Math.round(r.hit_rate_95ci[1]*100)+'%；相对 VOO 平均超额收益 '+pct(r.avg_excess_return_pct)+'；Brier '+E(r.brier)+'（0.25 约等于瞎猜）。</p>'
+ +(r.enough_samples?'':'<div class="warn">'+E(r.note)+'，不能证明模型有效。</div>')+'</div>'}
+function logt(l){
+ if(!l||!l.length)return'';
+ return'<div class="box"><h2>每条预测</h2><div class="scroll"><table><tr><th>日期</th><th>股票</th><th>判断</th><th>五日实际</th><th>结果</th></tr>'+l.map(function(x){var n=N[x.direction]||N.neutral;
+ return'<tr><td>'+E((x.created_at||"").slice(5,10))+'</td><td>'+E(x.ticker)+'</td><td class="'+n[1]+'">'+n[0]+'</td><td>'+(x.return_pct==null?"待验收":pct(x.return_pct))+'</td><td>'+(x.hit==null?"—":x.hit?"命中":"未中")+'</td></tr>'}).join("")+'</table></div><p class="src">预测一经生成就存档，不可修改。</p></div>'}
+fetch("report.json?"+Date.now()).then(function(r){return r.json()}).then(function(d){
+ if(!d.latest){document.getElementById("gen").textContent="还没有数据";document.getElementById("now").innerHTML='<div class="box"><p>还没有运行过每日任务。请在 GitHub 的 Actions 页面手动运行一次 daily。</p></div>';return}
+ document.getElementById("gen").textContent="更新于 "+d.generated;
+ document.getElementById("now").innerHTML=Object.keys(d.latest).map(function(t){return card(t,d.latest[t])}).join("");
+ document.getElementById("scan").innerHTML=scanbox(d);document.getElementById("rec").innerHTML=stats(d.report)+logt(d.log)
+}).catch(function(){document.getElementById("gen").textContent="读取失败";document.getElementById("now").innerHTML='<div class="box"><p>读不到 report.json。请确认文件已上传，并且是通过 GitHub Pages 的网址打开的。</p></div>'});
+document.querySelector(".tabs").onclick=function(e){var t=e.target.dataset.t;if(!t)return;["now","scan","rec"].forEach(function(x){document.getElementById(x).hidden=x!=t});document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t==t)})};
+</script></body></html>
