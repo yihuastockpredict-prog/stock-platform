@@ -1,1 +1,50 @@
-{}
+{
+ "generated": "2026-11-30",
+ "newly_evaluated": 0,
+ "report": {
+  "n": 0,
+  "note": "还没有已验收的预测"
+ },
+ "latest": {
+  "AMD": {
+   "ok": false,
+   "ticker": "AMD",
+   "errors": [
+    "ValueError: 没有 AMD 的行情"
+   ]
+  },
+  "NVDA": {
+   "ok": false,
+   "ticker": "NVDA",
+   "errors": [
+    "ValueError: 没有 NVDA 的行情"
+   ]
+  },
+  "QQQ": {
+   "ok": false,
+   "ticker": "QQQ",
+   "errors": [
+    "ValueError: 没有 QQQ 的行情"
+   ]
+  },
+  "VOO": {
+   "ok": false,
+   "ticker": "VOO",
+   "errors": [
+    "ValueError: 没有 VOO 的行情"
+   ]
+  },
+  "MU": {
+   "ok": false,
+   "ticker": "MU",
+   "errors": [
+    "ValueError: 没有 MU 的行情"
+   ]
+  }
+ },
+ "scan": [],
+ "scan_info": {
+  "error": "ValueError: 没有 VOO 的行情"
+ },
+ "log": []
+}
