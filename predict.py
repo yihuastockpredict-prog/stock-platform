@@ -148,6 +148,11 @@ _cache = {}
 
 
 def predict(conn, ticker, asof, prov, llm, portfolio=(), horizon=5, source="watch"):
+    row = conn.execute("select * from predictions where ticker=? and substr(created_at,1,10)=? order by id desc limit 1",
+                       (ticker, asof)).fetchone()
+    if row:     # 同一天重复运行：直接用已存档的，不重复存、也不浪费 AI 额度
+        return {"ok": True, "id": row["id"], "ticker": ticker, "direction": row["direction"],
+                "confidence": round(row["confidence"], 2), **json.loads(row["thesis_json"])}
     snap = build_snapshot(ticker, asof, prov)
     shown = {k: v for k, v in snap.items() if not k.startswith("_")}
     prompt = PROMPT.format(ticker=ticker, horizon=horizon, snapshot=json.dumps(shown, ensure_ascii=False, default=str))

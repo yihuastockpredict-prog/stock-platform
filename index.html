@@ -8,7 +8,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 main{max-width:720px;margin:0 auto;padding:16px 14px 40px}h1{font-size:20px;margin:4px 0 2px}.sub{color:var(--mute);font-size:13px;margin:0 0 12px}
 .tabs{display:flex;border-bottom:1px solid var(--rule);margin-bottom:14px}.tabs button{flex:1;padding:10px 4px;border:0;background:none;color:var(--mute);font:inherit;font-weight:600;border-bottom:2px solid transparent;cursor:pointer}
-.tabs button[aria-selected=true]{color:var(--acc);border-color:var(--acc)}button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tabs button[aria-selected=true]{color:var(--acc);border-color:var(--acc)}button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .box{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px;margin-bottom:12px}.box h2{font-size:15px;margin:0 0 8px}
 .v{display:flex;justify-content:space-between;align-items:baseline}.big{font-size:24px;font-weight:700}.up{color:var(--up)}.down{color:var(--down)}.mid{color:var(--warn)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.two h3{font-size:13px;margin:0 0 4px}.two ul{margin:0;padding-left:16px;font-size:13px}
@@ -16,44 +16,62 @@ main{max-width:720px;margin:0 auto;padding:16px 14px 40px}h1{font-size:20px;marg
 .kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.kv div{background:var(--soft);border-radius:8px;padding:8px 4px}.kv b{display:block;font-size:16px}.kv span{font-size:12px;color:var(--mute)}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--rule)}th{color:var(--mute);font-weight:500}.scroll{overflow-x:auto}
 .src{font-size:12px;color:var(--mute);margin-top:6px}.warn{background:var(--soft);border-left:3px solid var(--warn);padding:8px 10px;font-size:13px;color:var(--mute);border-radius:0 6px 6px 0;margin:10px 0}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}.slots input{width:100%;padding:9px 4px;text-align:center;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-weight:600}
+.btn{padding:10px 14px;border:1px solid var(--acc);background:var(--acc);color:var(--card);border-radius:8px;font:inherit;font-weight:600;cursor:pointer;width:100%}.btn.o{background:none;color:var(--acc)}
 .foot{font-size:12px;color:var(--mute);margin-top:20px}
 </style></head><body><main>
 <h1>美股投研台</h1><p class="sub" id="gen">正在读取数据…</p>
-<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="now">最新预测</button><button role="tab" aria-selected="false" data-t="scan">今日推荐</button><button role="tab" aria-selected="false" data-t="rec">预测记录</button></div>
-<section id="now"></section><section id="scan" hidden></section><section id="rec" hidden></section>
-<p class="foot">本页内容仅供研究参考，不构成投资建议。预测不保证准确，投资有风险，请自行判断并控制仓位。数据来源：SEC EDGAR、Stooq。</p>
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="now">个人分析</button><button role="tab" aria-selected="false" data-t="scan">系统推荐</button><button role="tab" aria-selected="false" data-t="rec">预测记录</button></div>
+<section id="now"><div class="box"><h2>输入你想分析的股票（1 到 5 只）</h2><div class="slots" id="slots"></div>
+<button class="btn" id="go">提交分析</button><p class="src" id="gomsg">输入代码后点“提交分析”。分析会用到下面所有方法：财报、技术面、多空理由、风险管理。</p></div><div id="myres"></div></section>
+<section id="scan" hidden></section><section id="rec" hidden></section>
+<p class="foot">本页内容仅供研究参考，不构成投资建议。预测不保证准确，投资有风险，请自行判断并控制仓位。数据来源：SEC EDGAR、Yahoo Finance。</p>
 </main>
 <script>
 function E(s){return String(s==null?"—":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var N={bull:["看多","up"],bear:["看空","down"],neutral:["中性","mid"]};
+var D0={},OWNER=location.hostname.split(".")[0],REPO=location.pathname.split("/")[1]||"";
+var ACT="https://github.com/"+OWNER+"/"+REPO+"/actions/workflows/daily.yml";
 function pct(x){return x==null?"—":(x>0?"+":"")+x.toFixed(1)+"%"}
 function li(a){return(a||[]).map(function(x){return"<li>"+E(x.text)+"</li>"}).join("")}
-function card(t,r){
+function card(t,r,extra){
  if(!r.ok)return'<div class="box"><h2>'+E(t)+'</h2><p class="src">本次没有生成：'+E((r.errors||[]).join("；"))+'</p></div>';
  var n=N[r.direction]||N.neutral,k=r.risk||{};
  var rk=k.buy_low!=null?'<div class="kv"><div><b>'+E(k.buy_low)+'–'+E(k.buy_high)+'</b><span>买入参考</span></div><div><b>'+E(k.stop)+'</b><span>止损</span></div><div><b>'+E(k.max_position_pct)+'%</b><span>仓位上限</span></div></div>':'<p class="src">'+E(k.note||"")+'　仓位上限 '+E(k.max_position_pct)+'%</p>';
- var ov=(k.overlap_with&&k.overlap_with.length)?'<div class="warn">自选里还有同板块股票（'+E(k.overlap_with.join("、"))+'），涨跌容易同步，风险会叠加。</div>':'';
- return'<div class="box"><div class="v"><div><div class="sub" style="margin:0">'+E(t)+'</div><div class="big '+n[1]+'">'+n[0]+'</div></div><div style="text-align:right"><div class="sub" style="margin:0">置信度</div><b>'+Math.round((r.confidence||0)*100)+'%</b></div></div><p>'+E(r.summary)+'</p>'
+ var ov=(k.overlap_with&&k.overlap_with.length)?'<div class="warn">你的个人名单里还有同板块股票（'+E(k.overlap_with.join("、"))+'），涨跌容易同步，风险会叠加。</div>':'';
+ return'<div class="box"><div class="v"><div><div class="sub" style="margin:0">'+E(t)+'</div><div class="big '+n[1]+'">'+n[0]+'</div></div><div style="text-align:right"><div class="sub" style="margin:0">置信度</div><b>'+Math.round((r.confidence||0)*100)+'%</b></div></div><p>'+E(r.summary)+'</p>'+(extra||"")
  +'<div class="two"><div><h3>看多理由</h3><ul>'+li(r.bull)+'</ul></div><div><h3>看空理由</h3><ul>'+li(r.bear)+'</ul></div></div>'+ov+'<h2 style="margin-top:12px">风险管理</h2>'+rk+'</div>'}
-function scanbox(d){
- var s=d.scan||[],i=d.scan_info||{};
- if(!s.length)return'<div class="box"><p class="src">今天没有扫描结果。'+E(i.error||"")+'</p></div>';
- return'<div class="warn">从候选池中按技术评分选出前五，评分只是相对排序，不是上涨概率。推荐的预测同样会存档并接受回测。本次扫描 '+E(i.scanned)+' 只。</div>'+s.map(function(r){
-  var c=card(r.ticker,r);return r.ok?c.replace('</p><div class="two">','</p><p class="src">技术评分 '+E(r.score)+'；'+E((r.why||[]).join("、"))+'</p><div class="two">'):c}).join("")}
+function codes(){return[].map.call(document.querySelectorAll(".slot"),function(i){return i.value.trim().toUpperCase()}).filter(function(x,i,a){return/^[A-Z0-9.\-]{1,6}$/.test(x)&&a.indexOf(x)==i})}
+function save(){try{localStorage.setItem("wl",JSON.stringify(codes()))}catch(e){}}
+function myres(){var c=codes(),L=D0.latest||{};
+ document.getElementById("myres").innerHTML=c.length?c.map(function(t){return L[t]?card(t,L[t]):'<div class="box"><h2>'+E(t)+'</h2><p class="src">还没有这只股票的分析。点上面的“提交分析”，运行完成后刷新本页。</p></div>'}).join(""):'<p class="src">在上面输入 1 到 5 个股票代码。</p>'}
+function slots(wl){var h="";for(var i=0;i<5;i++)h+='<input class="slot" maxlength="6" placeholder="代码'+(i+1)+'" value="'+E(wl[i]||"")+'" aria-label="股票代码'+(i+1)+'">';
+ var s=document.getElementById("slots");s.innerHTML=h;[].forEach.call(s.querySelectorAll("input"),function(i){i.oninput=function(){i.value=i.value.toUpperCase();save();myres()}})}
+function go(text,msg,m){try{navigator.clipboard.writeText(text)}catch(e){}window.open(ACT,"_blank");document.getElementById(m).textContent=msg}
+document.getElementById("go").onclick=function(){var c=codes();if(!c.length){document.getElementById("gomsg").textContent="请先输入至少一个股票代码。";return}
+ go(c.join(" "),"代码“"+c.join(" ")+"”已复制。在打开的页面点右边 Run workflow，把代码粘贴到第一个框，第二个框选 false（只分析个人，更快），再点绿色 Run workflow。几分钟后刷新本页。","gomsg")};
+document.addEventListener("click",function(e){if(e.target.id=="upd")go("","在打开的页面点右边 Run workflow，两个框都保持原样，直接点绿色 Run workflow。扫描全市场最长约半小时，完成后刷新本页。","updmsg")});
+function scanbox(d){var s=d.scan||[],i=d.scan_info||{};
+ var top='<div class="box"><button class="btn o" id="upd">系统更新</button><p class="src" id="updmsg">系统每个美股交易日收盘后自动更新，你也可以随时点这里手动更新。</p></div>';
+ var err=i.error?'<div class="warn">'+E(i.error)+'</div>':'';
+ if(!s.length)return top+err+'<div class="box"><p class="src">还没有系统推荐结果。点上面的“系统更新”运行一次。</p></div>';
+ return top+err+'<div class="warn">从 SEC 上市公司名单加常见 ETF 中，先过滤掉成交额太低的，再按技术评分选出前五。本次候选 '+E(i.universe)+' 个，成功扫描 '+E(i.scanned)+' 个，取数失败 '+E(i.failed)+' 个。评分只是相对排序，不是上涨概率。推荐的预测同样会存档并接受回测。</div>'+s.map(function(r){
+  return card(r.ticker,r,r.ok?'<p class="src">技术评分 '+E(r.score)+'；'+E((r.why||[]).join("、"))+'</p>':"")}).join("")}
 function stats(r){
  if(!r||!r.n)return'<div class="box"><h2>五日预测成绩</h2><p class="src">'+E((r&&r.note)||"还没有已验收的预测。预测满五个交易日后才会验收。")+'</p></div>';
  return'<div class="box"><h2>五日预测成绩</h2><div class="kv"><div><b>'+Math.round(r.hit_rate*100)+'%</b><span>方向命中率</span></div><div><b>'+Math.round(r.baseline_always_bull*100)+'%</b><span>基准：永远看多</span></div><div><b>'+r.n+'</b><span>已验收样本</span></div></div>'
  +'<p class="src">95% 区间 '+Math.round(r.hit_rate_95ci[0]*100)+'%–'+Math.round(r.hit_rate_95ci[1]*100)+'%；相对 VOO 平均超额收益 '+pct(r.avg_excess_return_pct)+'；Brier '+E(r.brier)+'（0.25 约等于瞎猜）。</p>'
  +(r.enough_samples?'':'<div class="warn">'+E(r.note)+'，不能证明模型有效。</div>')+'</div>'}
-function logt(l){
- if(!l||!l.length)return'';
+function logt(l){if(!l||!l.length)return'';
  return'<div class="box"><h2>每条预测</h2><div class="scroll"><table><tr><th>日期</th><th>股票</th><th>判断</th><th>五日实际</th><th>结果</th></tr>'+l.map(function(x){var n=N[x.direction]||N.neutral;
  return'<tr><td>'+E((x.created_at||"").slice(5,10))+'</td><td>'+E(x.ticker)+'</td><td class="'+n[1]+'">'+n[0]+'</td><td>'+(x.return_pct==null?"待验收":pct(x.return_pct))+'</td><td>'+(x.hit==null?"—":x.hit?"命中":"未中")+'</td></tr>'}).join("")+'</table></div><p class="src">预测一经生成就存档，不可修改。</p></div>'}
-fetch("report.json?"+Date.now()).then(function(r){return r.json()}).then(function(d){
- if(!d.latest){document.getElementById("gen").textContent="还没有数据";document.getElementById("now").innerHTML='<div class="box"><p>还没有运行过每日任务。请在 GitHub 的 Actions 页面手动运行一次 daily。</p></div>';return}
+var wl=[];try{wl=JSON.parse(localStorage.getItem("wl")||"[]")||[]}catch(e){}
+slots(wl);
+fetch("report.json?"+Date.now()).then(function(r){return r.json()}).then(function(d){D0=d;
+ if(!d.latest){document.getElementById("gen").textContent="还没有数据";document.getElementById("scan").innerHTML=scanbox({});myres();return}
  document.getElementById("gen").textContent="更新于 "+d.generated;
- document.getElementById("now").innerHTML=Object.keys(d.latest).map(function(t){return card(t,d.latest[t])}).join("");
- document.getElementById("scan").innerHTML=scanbox(d);document.getElementById("rec").innerHTML=stats(d.report)+logt(d.log)
-}).catch(function(){document.getElementById("gen").textContent="读取失败";document.getElementById("now").innerHTML='<div class="box"><p>读不到 report.json。请确认文件已上传，并且是通过 GitHub Pages 的网址打开的。</p></div>'});
-document.querySelector(".tabs").onclick=function(e){var t=e.target.dataset.t;if(!t)return;["now","scan","rec"].forEach(function(x){document.getElementById(x).hidden=x!=t});document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t==t)})};
+ if(!wl.length)slots(d.watchlist||[]);
+ myres();document.getElementById("scan").innerHTML=scanbox(d);document.getElementById("rec").innerHTML=stats(d.report)+logt(d.log)
+}).catch(function(){document.getElementById("gen").textContent="读取失败";document.getElementById("scan").innerHTML=scanbox({});myres()});
+document.querySelector(".tabs").onclick=function(e){var t=e.target.dataset.t;if(!t)return;["now","scan","rec"].forEach(function(x){document.getElementById(x).hidden=x!=t});[].forEach.call(document.querySelectorAll(".tabs button"),function(b){b.setAttribute("aria-selected",b.dataset.t==t)})};
 </script></body></html>

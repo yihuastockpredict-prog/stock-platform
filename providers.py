@@ -1,36 +1,91 @@
-"""取数模块：SEC EDGAR 财报 + Stooq 日线行情。只用标准库。
-注意：SEC 要求请求头带上你的名字和邮箱，请改 SEC_UA。
+"""取数模块：Yahoo Finance 日线行情 + SEC EDGAR 财报。只用标准库。
+Stooq 从 2026 年 3 月起要求 API 密钥，所以改用 Yahoo；如果你设置了环境变量 STOOQ_API_KEY，Yahoo 失败时会退回 Stooq。
+注意：SEC 要求请求头带上你的名字和邮箱，请设置环境变量 SEC_UA。
 """
-import csv, io, json, os, time, urllib.request
-from datetime import date, timedelta
+import csv, io, json, os, time, urllib.error, urllib.request
+from datetime import date, datetime, timedelta, timezone
 
-SEC_UA = os.environ.get("SEC_UA", "YourName your-email@example.com")   # 必须改成你自己的联系方式
+SEC_UA = os.environ.get("SEC_UA", "YourName your-email@example.com")
+WEB_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
+EXCH_URL = "https://www.sec.gov/files/company_tickers_exchange.json"
 FACTS_URL = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json"
-STOOQ_URL = "https://stooq.com/q/d/l/?s={sym}.us&i=d"
+YAHOO_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range={rng}&interval=1d"
+STOOQ_URL = "https://stooq.com/q/d/l/?s={sym}.us&i=d&apikey={key}"
 ETFS = {"QQQ", "VOO", "SPY", "IVV", "VTI", "SMH", "SOXX"}
 
 
-def http_get(url):
-    time.sleep(0.15)   # SEC 限速：每秒不超过 10 次
-    req = urllib.request.Request(url, headers={"User-Agent": SEC_UA})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read().decode("utf-8")
+def _get(url, ua, delay=0.15, retries=3):
+    last = None
+    for i in range(retries):
+        time.sleep(delay)
+        req = urllib.request.Request(url, headers={"User-Agent": ua})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read().decode("utf-8")
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code in (429, 500, 502, 503):      # 被限速或临时故障：等一等再试
+                time.sleep(2 ** (i + 1))
+                continue
+            raise
+        except urllib.error.URLError as e:
+            last = e
+            time.sleep(2 ** (i + 1))
+    raise last
+
+
+def http_get(url):          # 给 SEC 用，必须带联系方式
+    return _get(url, SEC_UA)
+
+
+def http_get_web(url):      # 给 Yahoo 用
+    return _get(url, WEB_UA, delay=0.05)
 
 
 class Data:
-    def __init__(self, fetch=http_get):
-        self.fetch, self._cik, self._px, self._facts = fetch, None, {}, {}
+    def __init__(self, fetch=http_get, yfetch=None):
+        self.fetch = fetch
+        self.yfetch = yfetch or (http_get_web if fetch is http_get else fetch)
+        self._cik, self._bars, self._facts = None, {}, {}
 
     # ---------- 行情 ----------
+    def fetch_bars(self, ticker, rng="2y"):
+        """不缓存，扫描几千只股票时用，避免内存爆掉。返回 [(日期, 收盘, 成交量)]。"""
+        err = None
+        try:
+            res = json.loads(self.yfetch(YAHOO_URL.format(sym=ticker, rng=rng)))["chart"]["result"][0]
+            off = res["meta"].get("gmtoffset", 0)
+            q = res["indicators"]["quote"][0]
+            rows = {}
+            for ts, c, v in zip(res["timestamp"], q["close"], q["volume"]):
+                if c is not None:
+                    d = datetime.fromtimestamp(ts + off, timezone.utc).strftime("%Y-%m-%d")
+                    rows[d] = (d, float(c), float(v or 0))
+            if rows:
+                return [rows[k] for k in sorted(rows)]
+            err = "返回里没有价格"
+        except Exception as e:
+            err = f"{type(e).__name__}: {str(e)[:80]}"
+        key = os.environ.get("STOOQ_API_KEY")
+        if key:
+            try:
+                txt = self.fetch(STOOQ_URL.format(sym=ticker.lower(), key=key))
+                rows = [(r["Date"], float(r["Close"]), float(r.get("Volume") or 0))
+                        for r in csv.DictReader(io.StringIO(txt)) if r.get("Close") not in (None, "", "null")]
+                if rows:
+                    return sorted(rows)
+            except Exception as e:
+                err += f"；Stooq 也失败：{type(e).__name__}"
+        raise ValueError(f"没有 {ticker} 的行情（{err}）")
+
+    def bars(self, ticker):
+        if ticker not in self._bars:
+            self._bars[ticker] = self.fetch_bars(ticker, "2y")
+        return self._bars[ticker]
+
     def series(self, ticker):
-        if ticker not in self._px:
-            txt = self.fetch(STOOQ_URL.format(sym=ticker.lower()))
-            rows = [r for r in csv.DictReader(io.StringIO(txt)) if r.get("Close") not in (None, "", "null")]
-            if not rows:
-                raise ValueError(f"没有 {ticker} 的行情")
-            self._px[ticker] = sorted((r["Date"], float(r["Close"])) for r in rows)
-        return self._px[ticker]
+        return [(d, c) for d, c, _ in self.bars(ticker)]
 
     def closes(self, ticker, n=250):
         return [c for _, c in self.series(ticker)][-n:]
@@ -59,6 +114,18 @@ class Data:
                 left -= 1
         return cur.isoformat()
 
+    # ---------- 全市场名单（SEC 上市公司，纽交所、纳斯达克、Cboe） ----------
+    def sec_universe(self):
+        raw = json.loads(self.fetch(EXCH_URL))
+        f = raw["fields"]
+        ti, ei = f.index("ticker"), f.index("exchange")
+        out = set()
+        for row in raw["data"]:
+            t, ex = str(row[ti]).upper(), str(row[ei])
+            if ex.upper() in ("NASDAQ", "NYSE", "CBOE") and t.replace("-", "").isalnum() and len(t) <= 5:
+                out.add(t)
+        return sorted(out)
+
     # ---------- SEC 财报 ----------
     def _cik_of(self, ticker):
         if self._cik is None:
@@ -71,7 +138,7 @@ class Data:
             return {"note": "ETF，无单独财报"}
         cik = self._cik_of(ticker)
         if cik is None:
-            return {"note": "数据缺失：SEC 里找不到该代码"}
+            return {"note": "数据缺失：SEC 里找不到该代码（可能是 ETF）"}
         if ticker not in self._facts:
             self._facts[ticker] = json.loads(self.fetch(FACTS_URL.format(cik=cik)))
         return summarize(self._facts[ticker])
@@ -87,7 +154,6 @@ class Data:
         return {"note": "数据缺失：财报日历未接入"}
 
     def bundle(self):
-        """直接交给 predict.predict 用的取数函数包。"""
         return {"closes": self.closes, "fundamentals": self.fundamentals, "analysts": self.analysts,
                 "macro": self.macro, "catalysts": self.catalysts}
 
@@ -169,16 +235,33 @@ if __name__ == "__main__":   # 自测：用假的网络响应
         "GrossProfit": {"units": {"USD": [q("2026-09-30", "2026-07-01", 70)]}},
         "NetCashProvidedByUsedInOperatingActivities": {"units": {"USD": [q("2026-06-30", "2025-07-01", 5e8)]}},
         "PaymentsToAcquirePropertyPlantAndEquipment": {"units": {"USD": [q("2026-06-30", "2025-07-01", 1e8)]}}}}}
-    csvtxt = "Date,Open,High,Low,Close,Volume\n" + "\n".join(
-        f"2026-11-{d:02d},1,1,1,{100 + d},1" for d in (2, 3, 4, 5, 6, 9, 10))
+
+    def yahoo_json(closes):
+        ts, d = [], datetime(2026, 11, 2, 14, 30, tzinfo=timezone.utc)
+        while len(ts) < len(closes):
+            if d.weekday() < 5:
+                ts.append(int(d.timestamp()))
+            d += timedelta(days=1)
+        return json.dumps({"chart": {"result": [{"meta": {"gmtoffset": -18000}, "timestamp": ts,
+                "indicators": {"quote": [{"close": closes, "volume": [1000] * len(closes)}]}}]}})
 
     def fake(url):
+        if "company_tickers_exchange" in url:
+            return json.dumps({"fields": ["cik", "name", "ticker", "exchange"], "data": [
+                [1, "A", "NVDA", "Nasdaq"], [2, "B", "ZZZ", "OTC"], [3, "C", "IBM", "NYSE"]]})
         if "company_tickers" in url:
             return json.dumps({"0": {"cik_str": 1045810, "ticker": "NVDA", "title": "x"}})
         if "companyfacts" in url:
             return json.dumps(facts)
-        return csvtxt
+        if "finance/chart/BAD" in url:
+            return "<html>Too Many Requests</html>"
+        return yahoo_json([100 + d for d in (2, 3, 4, 5, 6, 9, 10)])
     d = Data(fake)
     print("基本面:", d.fundamentals("NVDA"))
     print("ETF:", d.fundamentals("QQQ"))
     print("价格:", d.get_price("VOO", "2026-11-08"), "| 五个交易日后:", d.add_trading_days("2026-11-02", 5))
+    print("名单:", d.sec_universe())
+    try:
+        d.bars("BAD")
+    except ValueError as e:
+        print("坏响应的报错:", e)
