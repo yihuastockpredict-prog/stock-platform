@@ -3,19 +3,35 @@ on:
   schedule:
     - cron: "30 22 * * 1-5"
   workflow_dispatch:
+    inputs:
+      tickers:
+        description: "个人分析：1到5个股票代码，用空格隔开，例如 TSLA AAPL。留空则沿用上一次的。"
+        required: false
+        default: ""
+      scan:
+        description: "是否同时更新系统推荐（扫描全市场，较慢）"
+        type: choice
+        options: ["true", "false"]
+        default: "true"
+concurrency:
+  group: daily
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: 生成预测、验收、导出报告
-        run: python run_daily.py AMD NVDA QQQ VOO MU
+      - name: 分析、扫描、验收、导出报告
+        run: python run_daily.py
         env:
+          TICKERS: ${{ inputs.tickers }}
+          SCAN: ${{ inputs.scan }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           PRED_MODEL: ${{ vars.GEMINI_MODEL }}
@@ -24,6 +40,7 @@ jobs:
         run: |
           git config user.name "daily-bot"
           git config user.email "daily-bot@users.noreply.github.com"
-          git add preds.db report.json
+          git add preds.db report.json watchlist.json
           git commit -m "daily update" || exit 0
+          git pull --rebase --autostash || true
           git push
