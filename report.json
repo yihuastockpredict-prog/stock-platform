@@ -1,1 +1,137 @@
-{}
+{
+ "generated": "2026-12-01",
+ "watchlist": [
+  "AMD",
+  "NVDA",
+  "QQQ",
+  "VOO",
+  "MU"
+ ],
+ "newly_evaluated": 0,
+ "report": {
+  "n": 0,
+  "note": "还没有已验收的预测"
+ },
+ "latest": {
+  "AMD": {
+   "ok": false,
+   "ticker": "AMD",
+   "errors": [
+    "HTTPError: HTTP Error 503: Service Unavailable"
+   ]
+  },
+  "NVDA": {
+   "ok": false,
+   "ticker": "NVDA",
+   "errors": [
+    "HTTPError: HTTP Error 503: Service Unavailable"
+   ]
+  },
+  "QQQ": {
+   "ok": false,
+   "ticker": "QQQ",
+   "errors": [
+    "HTTPError: HTTP Error 503: Service Unavailable"
+   ]
+  },
+  "VOO": {
+   "ok": false,
+   "ticker": "VOO",
+   "errors": [
+    "HTTPError: HTTP Error 503: Service Unavailable"
+   ]
+  },
+  "MU": {
+   "ok": false,
+   "ticker": "MU",
+   "errors": [
+    "HTTPError: HTTP Error 503: Service Unavailable"
+   ]
+  }
+ },
+ "scan": [
+  {
+   "ok": false,
+   "ticker": "CPA",
+   "errors": [
+    "HTTPError: HTTP Error 503: Service Unavailable"
+   ],
+   "score": 102.5,
+   "why": [
+    "站上50日线",
+    "50日线在200日线上方",
+    "RSI 处于健康区间"
+   ],
+   "rsi": 53.8,
+   "ret20_pct": 17.5
+  },
+  {
+   "ok": false,
+   "ticker": "FWONA",
+   "errors": [
+    "HTTPError: HTTP Error 503: Service Unavailable"
+   ],
+   "score": 102.5,
+   "why": [
+    "站上50日线",
+    "50日线在200日线上方",
+    "RSI 处于健康区间"
+   ],
+   "rsi": 52.6,
+   "ret20_pct": 21.8
+  },
+  {
+   "ok": false,
+   "ticker": "FWONK",
+   "errors": [
+    "HTTPError: HTTP Error 503: Service Unavailable"
+   ],
+   "score": 102.5,
+   "why": [
+    "站上50日线",
+    "50日线在200日线上方",
+    "RSI 处于健康区间"
+   ],
+   "rsi": 49.2,
+   "ret20_pct": 16.5
+  },
+  {
+   "ok": false,
+   "ticker": "IPAR",
+   "errors": [
+    "HTTPError: HTTP Error 503: Service Unavailable"
+   ],
+   "score": 102.5,
+   "why": [
+    "站上50日线",
+    "50日线在200日线上方",
+    "RSI 处于健康区间"
+   ],
+   "rsi": 55.3,
+   "ret20_pct": 19.6
+  },
+  {
+   "ok": false,
+   "ticker": "ONC",
+   "errors": [
+    "HTTPError: HTTP Error 503: Service Unavailable"
+   ],
+   "score": 102.5,
+   "why": [
+    "站上50日线",
+    "50日线在200日线上方",
+    "RSI 处于健康区间"
+   ],
+   "rsi": 57.5,
+   "ret20_pct": 16.2
+  }
+ ],
+ "scan_info": {
+  "universe": 7208,
+  "scanned": 2077,
+  "failed": 0,
+  "illiquid": 4564,
+  "short": 567
+ },
+ "log": []
+}
