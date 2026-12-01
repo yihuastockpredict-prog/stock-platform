@@ -17,21 +17,72 @@
    "ok": false,
    "ticker": "AMD",
    "errors": [
-    "HTTPError: HTTP Error 503: Service Unavailable"
+    "TimeoutError: The read operation timed out"
    ]
   },
   "NVDA": {
-   "ok": false,
+   "ok": true,
    "ticker": "NVDA",
-   "errors": [
-    "HTTPError: HTTP Error 503: Service Unavailable"
-   ]
+   "id": 1,
+   "direction": "neutral",
+   "confidence": 0.5,
+   "source": "watch",
+   "summary": "NVDA 当前股价 152.55 虽有短期强劲反弹及高增长基本面支撑，但仍受制于上方均线压制与前期较大回撤，叠加评级、宏观与催化剂数据缺失，未来五个交易日方向保持中性。",
+   "bull": [
+    {
+     "text": "短期价格反弹动能强劲，近期五个交易日累计涨幅达 21.524738735930924%，同时相对强弱指标为 39.236856805050415，仍存在技术性修复空间。",
+     "evidence": [
+      "tech.ret_5d_pct",
+      "tech.rsi14"
+     ]
+    },
+    {
+     "text": "基本面表现稳健，营收同比增长 105.9%，毛利率达 75.0%，年度自由现金流为 102718.0 百万美元，且稀释股本同比变动为 -1.2%，对估值形成支撑。",
+     "evidence": [
+      "fund.revenue_yoy_pct",
+      "fund.gross_margin_pct",
+      "fund.fcf_annual_usd_m",
+      "fund.diluted_shares_yoy_pct"
+     ]
+    }
+   ],
+   "bear": [
+    {
+     "text": "中长期技术走势偏弱，当前股价 152.55 远低于短期均线 200.88300170898438 与长期均线 202.5043502807617，且中期区间回报率为 -33.22389796909489%，上方均线压力较大。",
+     "evidence": [
+      "price",
+      "tech.sma50",
+      "tech.sma200",
+      "tech.ret_60d_pct"
+     ]
+    },
+    {
+     "text": "分析师评级、宏观事件及财报日历均存在数据缺失，且基本面报告期相对快照日期存在滞后，短期缺乏明确的催化指引。",
+     "evidence": [
+      "analyst.note",
+      "macro.note",
+      "catalysts.note",
+      "fund.revenue_period_end",
+      "fund.fcf_period_end",
+      "asof"
+     ]
+    }
+   ],
+   "risk": {
+    "max_position_pct": 1.4,
+    "overlap_with": [
+     "AMD",
+     "NVDA",
+     "MU"
+    ],
+    "note": "中性：等待更明确信号"
+   }
   },
   "QQQ": {
    "ok": false,
    "ticker": "QQQ",
    "errors": [
-    "HTTPError: HTTP Error 503: Service Unavailable"
+    "HTTPError: HTTP Error 429: Too Many Requests"
    ]
   },
   "VOO": {
@@ -45,7 +96,7 @@
    "ok": false,
    "ticker": "MU",
    "errors": [
-    "HTTPError: HTTP Error 503: Service Unavailable"
+    "HTTPError: HTTP Error 429: Too Many Requests"
    ]
   }
  },
@@ -69,7 +120,7 @@
    "ok": false,
    "ticker": "FWONA",
    "errors": [
-    "HTTPError: HTTP Error 503: Service Unavailable"
+    "HTTPError: HTTP Error 429: Too Many Requests"
    ],
    "score": 102.5,
    "why": [
@@ -99,7 +150,7 @@
    "ok": false,
    "ticker": "IPAR",
    "errors": [
-    "HTTPError: HTTP Error 503: Service Unavailable"
+    "HTTPError: HTTP Error 429: Too Many Requests"
    ],
    "score": 102.5,
    "why": [
@@ -114,7 +165,7 @@
    "ok": false,
    "ticker": "ONC",
    "errors": [
-    "HTTPError: HTTP Error 503: Service Unavailable"
+    "HTTPError: HTTP Error 429: Too Many Requests"
    ],
    "score": 102.5,
    "why": [
@@ -130,8 +181,16 @@
   "universe": 7208,
   "scanned": 2077,
   "failed": 0,
-  "illiquid": 4564,
-  "short": 567
+  "illiquid": 4565,
+  "short": 566
  },
- "log": []
+ "log": [
+  {
+   "created_at": "2026-12-01T04:00:47+00:00",
+   "ticker": "NVDA",
+   "direction": "neutral",
+   "return_pct": null,
+   "hit": null
+  }
+ ]
 }
