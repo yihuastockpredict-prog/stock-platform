@@ -31,8 +31,22 @@ def clip(x, lo, hi):
     return max(lo, min(hi, x))
 
 
-def score(c, voo):
-    """c：个股收盘价序列；voo：基准序列。数据不够返回 None。"""
+BASE_W = {"trend": 1.0, "mom": 1.0, "rel": 0.5, "rsi": 1.0, "vol": 1.0}
+
+
+def load_weights():
+    """读取 scorer.json（研发流程在严格条件下才会写入），没有就用基础权重。"""
+    import json
+    try:
+        d = json.load(open(os.path.join(HERE, "scorer.json"), encoding="utf-8"))
+        return d.get("name", "custom"), {**BASE_W, **d["weights"]}
+    except Exception:
+        return "base", dict(BASE_W)
+
+
+def score(c, voo, w=None):
+    """c：个股收盘价序列；voo：基准序列。数据不够返回 None。w：各项权重。"""
+    w = w or BASE_W
     if len(c) < 200 or c[-1] < 5:
         return None
     p, s50, s200, r = c[-1], sma(c, 50), sma(c, 200), rsi(c)
@@ -41,50 +55,63 @@ def score(c, voo):
     rel = ret60 - (voo[-1] / voo[-61] - 1) * 100       # 相对大盘的强弱
     v = daily_vol(c) or 0.02
     pts, why = 50.0, []
-    if p > s50: pts += 10; why.append("站上50日线")
-    if s50 > s200: pts += 10; why.append("50日线在200日线上方")
-    pts += clip(ret20, -15, 15)
-    pts += clip(rel, -15, 15) * 0.5
-    if 45 <= r <= 65: pts += 10; why.append("RSI 处于健康区间")
-    elif r > 75: pts -= 15; why.append("RSI 严重超买")
-    elif r > 70: pts -= 8; why.append("RSI 超买")
-    elif r < 30: pts -= 5; why.append("RSI 超卖")
-    if v > 0.035: pts -= 10; why.append("波动很大")
-    elif v > 0.025: pts -= 5
-    return {"score": round(pts, 1), "rsi": round(r, 1), "ret20_pct": round(ret20, 1),
+    if p > s50: pts += 10 * w["trend"]; why.append("站上50日线")
+    if s50 > s200: pts += 10 * w["trend"]; why.append("50日线在200日线上方")
+    pts += clip(ret20, -15, 15) * w["mom"]
+    pts += clip(rel, -15, 15) * w["rel"]
+    if 45 <= r <= 65: pts += 10 * w["rsi"]; why.append("RSI 处于健康区间")
+    elif r > 75: pts -= 15 * w["rsi"]; why.append("RSI 严重超买")
+    elif r > 70: pts -= 8 * w["rsi"]; why.append("RSI 超买")
+    elif r < 30: pts -= 5 * w["rsi"]; why.append("RSI 超卖")
+    if v > 0.035: pts -= 10 * w["vol"]; why.append("波动很大")
+    elif v > 0.025: pts -= 5 * w["vol"]
+    return {"score": round(pts, 1), "price": round(p, 2), "rsi": round(r, 1), "ret20_pct": round(ret20, 1),
             "rel60_pct": round(rel, 1), "why": why}
 
 
 MIN_DOLLAR_VOL = 2e7   # 近 20 日平均成交额低于 2000 万美元的不选，太冷门
 
 
-def top_n(data, universe, n=5, exclude=(), benchmark="VOO", budget_s=2400, workers=6):
+def scan_universe(data, universe, exclude=(), benchmark="VOO", budget_s=2400, workers=6):
+    """一遍扫描，返回 (按评分排序的全部结果, 超跌候选, 统计)。"""
     voo = data.closes(benchmark, 250)
+    wname, wts = load_weights()
     todo = [t for t in universe if t not in exclude]
-    rows, st = [], {"universe": len(todo), "scanned": 0, "failed": 0, "illiquid": 0, "short": 0}
+    rows, ovs, st = [], [], {"scorer": wname, "universe": len(todo), "scanned": 0, "failed": 0, "illiquid": 0, "short": 0}
     t0 = time.time()
 
     def one(t):
         try:
             b = data.fetch_bars(t, "1y")
         except Exception:
-            return ("failed", None)
+            return ("failed", None, None)
         c, v = [x[1] for x in b], [x[2] for x in b]
-        if len(c) >= 20 and sum(a * b2 for a, b2 in zip(c[-20:], v[-20:])) / 20 < MIN_DOLLAR_VOL:
-            return ("illiquid", None)
-        sc = score(c, voo)
-        return ("ok", sc) if sc else ("short", None)
+        adv = sum(a * b2 for a, b2 in zip(c[-20:], v[-20:])) / 20 if len(c) >= 20 else 0
+        if len(c) >= 20 and adv < MIN_DOLLAR_VOL:
+            return ("illiquid", None, None)
+        sc = score(c, voo, wts)
+        if not sc:
+            return ("short", None, None)
+        dd = (c[-1] / max(c[-252:]) - 1) * 100
+        ov = None
+        if dd <= -25 and sc["rsi"] <= 40:              # 超跌：离一年高点跌了 25% 以上，且 RSI 偏低
+            ov = {"ticker": t, "price": sc["price"], "drawdown_pct": round(dd, 1), "rsi": sc["rsi"],
+                  "ret5_pct": round((c[-1] / c[-6] - 1) * 100, 1), "ret20_pct": sc["ret20_pct"],
+                  "adv_usd_m": round(adv / 1e6, 1), "vol": daily_vol(c)}
+        return ("ok", sc, ov)
 
     for i in range(0, len(todo), 120):
         if time.time() - t0 > budget_s:
-            st["stopped_early"] = True      # 超时就用已经扫描的部分，不让任务跑太久
+            st["stopped_early"] = True
             break
         batch = todo[i:i + 120]
         with ThreadPoolExecutor(workers) as ex:
-            for t, (kind, sc) in zip(batch, ex.map(one, batch)):
+            for t, (kind, sc, ov) in zip(batch, ex.map(one, batch)):
                 if kind == "ok":
                     st["scanned"] += 1
                     rows.append({"ticker": t, **sc})
+                    if ov:
+                        ovs.append(ov)
                 else:
                     st[kind] += 1
         tried = st["scanned"] + st["failed"] + st["illiquid"] + st["short"]
@@ -92,6 +119,12 @@ def top_n(data, universe, n=5, exclude=(), benchmark="VOO", budget_s=2400, worke
             st["error"] = "行情接口大量失败，可能被限速。已停止扫描。"
             break
     rows.sort(key=lambda r: -r["score"])
+    st["oversold_candidates"] = len(ovs)
+    return rows, ovs, st
+
+
+def top_n(data, universe, n=5, **kw):
+    rows, _, st = scan_universe(data, universe, **kw)
     return rows[:n], st
 
 

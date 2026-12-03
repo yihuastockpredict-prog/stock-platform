@@ -140,8 +140,8 @@ class Data:
         if cik is None:
             return {"note": "数据缺失：SEC 里找不到该代码（可能是 ETF）"}
         if ticker not in self._facts:
-            self._facts[ticker] = json.loads(self.fetch(FACTS_URL.format(cik=cik)))
-        return summarize(self._facts[ticker])
+            self._facts[ticker] = summarize(json.loads(self.fetch(FACTS_URL.format(cik=cik))))
+        return self._facts[ticker]
 
     # ---------- 暂未接入的数据：明确返回“缺失”，不让 AI 猜 ----------
     def analysts(self, ticker):

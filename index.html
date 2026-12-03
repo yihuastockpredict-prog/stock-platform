@@ -7,7 +7,7 @@
 @media(prefers-color-scheme:dark){:root{--bg:#12171d;--card:#1a212a;--ink:#e6eaee;--mute:#93a0ae;--rule:#2c3643;--acc:#8fb1e6;--up:#4cc38a;--down:#ef6a62;--warn:#e0b04f;--soft:#222b36;color-scheme:dark}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 main{max-width:720px;margin:0 auto;padding:16px 14px 40px}h1{font-size:20px;margin:4px 0 2px}.sub{color:var(--mute);font-size:13px;margin:0 0 12px}
-.tabs{display:flex;border-bottom:1px solid var(--rule);margin-bottom:14px}.tabs button{flex:1;padding:10px 4px;border:0;background:none;color:var(--mute);font:inherit;font-weight:600;border-bottom:2px solid transparent;cursor:pointer}
+.tabs{display:flex;border-bottom:1px solid var(--rule);margin-bottom:14px}.tabs button{flex:1;padding:10px 2px;font-size:13px;white-space:nowrap;border:0;background:none;color:var(--mute);font:inherit;font-weight:600;border-bottom:2px solid transparent;cursor:pointer}
 .tabs button[aria-selected=true]{color:var(--acc);border-color:var(--acc)}button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .box{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px;margin-bottom:12px}.box h2{font-size:15px;margin:0 0 8px}
 .v{display:flex;justify-content:space-between;align-items:baseline}.big{font-size:24px;font-weight:700}.up{color:var(--up)}.down{color:var(--down)}.mid{color:var(--warn)}
@@ -18,13 +18,14 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 .src{font-size:12px;color:var(--mute);margin-top:6px}.warn{background:var(--soft);border-left:3px solid var(--warn);padding:8px 10px;font-size:13px;color:var(--mute);border-radius:0 6px 6px 0;margin:10px 0}
 .slots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}.slots input{width:100%;padding:9px 4px;text-align:center;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-weight:600}
 .btn{padding:10px 14px;border:1px solid var(--acc);background:var(--acc);color:var(--card);border-radius:8px;font:inherit;font-weight:600;cursor:pointer;width:100%}.btn.o{background:none;color:var(--acc)}
+.hb{border:1px solid var(--rule);border-left:4px solid var(--up);border-radius:8px;background:var(--card);padding:8px 12px;margin:0 0 12px;font-size:13px}.hb.warn{border-left-color:var(--warn)}.hb.bad{border-left-color:var(--down)}.hb ul{margin:4px 0 0;padding-left:18px;color:var(--mute)}
 .foot{font-size:12px;color:var(--mute);margin-top:20px}
 </style></head><body><main>
-<h1>美股投研台</h1><p class="sub" id="gen">正在读取数据…</p>
-<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="now">个人分析</button><button role="tab" aria-selected="false" data-t="scan">系统推荐</button><button role="tab" aria-selected="false" data-t="rec">预测记录</button></div>
+<h1>美股投研台</h1><p class="sub" id="gen">正在读取数据…</p><div id="health"></div>
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="now">个人分析</button><button role="tab" aria-selected="false" data-t="scan">系统推荐</button><button role="tab" aria-selected="false" data-t="over">超跌股</button><button role="tab" aria-selected="false" data-t="acct">虚拟账户</button><button role="tab" aria-selected="false" data-t="rec">预测记录</button></div>
 <section id="now"><div class="box"><h2>输入你想分析的股票（1 到 5 只）</h2><div class="slots" id="slots"></div>
 <button class="btn" id="go">提交分析</button><p class="src" id="gomsg">输入代码后点“提交分析”。分析会用到下面所有方法：财报、技术面、多空理由、风险管理。</p></div><div id="myres"></div></section>
-<section id="scan" hidden></section><section id="rec" hidden></section>
+<section id="scan" hidden></section><section id="over" hidden></section><section id="acct" hidden></section><section id="rec" hidden></section>
 <p class="foot">本页内容仅供研究参考，不构成投资建议。预测不保证准确，投资有风险，请自行判断并控制仓位。数据来源：SEC EDGAR、Yahoo Finance。</p>
 </main>
 <script>
@@ -55,8 +56,31 @@ function scanbox(d){var s=d.scan||[],i=d.scan_info||{};
  var top='<div class="box"><button class="btn o" id="upd">系统更新</button><p class="src" id="updmsg">系统每个美股交易日收盘后自动更新，你也可以随时点这里手动更新。</p></div>';
  var err=i.error?'<div class="warn">'+E(i.error)+'</div>':'';
  if(!s.length)return top+err+'<div class="box"><p class="src">还没有系统推荐结果。点上面的“系统更新”运行一次。</p></div>';
- return top+err+'<div class="warn">从 SEC 上市公司名单加常见 ETF 中，先过滤掉成交额太低的，再按技术评分选出前五。本次候选 '+E(i.universe)+' 个，成功扫描 '+E(i.scanned)+' 个，取数失败 '+E(i.failed)+' 个。评分只是相对排序，不是上涨概率。推荐的预测同样会存档并接受回测。</div>'+s.map(function(r){
-  return card(r.ticker,r,r.ok?'<p class="src">技术评分 '+E(r.score)+'；'+E((r.why||[]).join("、"))+'</p>':"")}).join("")}
+ return top+err+'<div class="warn">从 SEC 上市公司名单加常见 ETF 中，先过滤掉成交额太低的，再按技术评分选出前五。本次候选 '+E(i.universe)+' 个，完成评分 '+E(i.scanned)+' 个，成交额太低被过滤 '+E(i.illiquid)+' 个，历史数据不足 '+E(i.short)+' 个，取数失败 '+E(i.failed)+' 个。评分只是相对排序，不是上涨概率。推荐的预测同样会存档并接受回测。</div>'+s.map(function(r){
+  return r.ok?card(r.ticker,r,'<p class="src">技术评分 '+E(r.score)+'；'+E((r.why||[]).join("、"))+'</p>'):'<div class="box"><h2>'+E(r.ticker)+'　技术评分 '+E(r.score)+'</h2><p class="src">入选原因：'+E((r.why||[]).join("、"))+'</p><p class="src">AI 分析这次没有生成：'+E((r.errors||[]).join("；"))+'</p></div>'}).join("")}
+function tbl(hd,rows){return'<div class="scroll"><table><tr>'+hd.map(function(x){return"<th>"+x+"</th>"}).join("")+'</tr>'+rows.map(function(r){return"<tr>"+r.map(function(x){return"<td>"+x+"</td>"}).join("")+"</tr>"}).join("")+'</table></div>'}
+function overbox(d){var o=d.oversold||[];
+ var intro='<div class="warn">超跌股流程：① 找下跌原因（AI 联网检索，未经核实，只当线索）→ ② 对照“优秀股票”标准检查基本面（营收增速、毛利率、自由现金流、股份稀释，至少通过 3 项）→ ③ 给出建议买入价和数量。超跌的定义：离一年高点跌了 25% 以上，并且 RSI 不高于 40。抄底有风险，下跌可能还会继续。</div>';
+ if(!o.length)return intro+'<div class="box"><p class="src">还没有超跌股数据。点“系统推荐”页的“系统更新”运行一次，或等待每天的自动更新。</p></div>';
+ return intro+o.map(function(r){var ch=(r.criteria||[]).map(function(c){return(c.ok?"✓ ":"✗ ")+E(c.label)+"：当前 "+E(c.value)}).join("<br>");
+  var ex='<p class="src">距一年高点 '+E(r.drawdown_pct)+'%，RSI '+E(r.rsi)+'，近 5 日 '+pct(r.ret5_pct)+'</p><p class="src"><b>下跌原因（联网检索，未经核实）</b>：'+E(r.why_fell)+'</p><p class="src"><b>优秀股票标准 '+E(r.passed)+'/4</b><br>'+ch+'</p><div class="kv"><div><b>'+E(r.buy_low)+'–'+E(r.buy_high)+'</b><span>建议买入价</span></div><div><b>'+E(r.qty)+' 股</b><span>约 $'+E(r.cost_usd)+'</span></div><div><b>'+E(r.stop)+'</b><span>止损</span></div></div>';
+  return r.ok?card(r.ticker,r,ex):'<div class="box"><h2>'+E(r.ticker)+'</h2>'+ex+'<p class="src">AI 分析这次没有生成：'+E((r.errors||[]).join("；"))+'</p></div>'}).join("")}
+function money(x){return x==null?"—":"$"+Number(x).toLocaleString("en-US",{maximumFractionDigits:0})}
+function cmp(){var a=D0.account,me=a?a.total:null,g=parseFloat(document.getElementById("cg").value),m=parseFloat(document.getElementById("mu").value);
+ try{localStorage.setItem("cmp",JSON.stringify([document.getElementById("cg").value,document.getElementById("mu").value]))}catch(e){}
+ var L=[];if(me!=null)L.push(["我们（Claude）",me]);if(g>0)L.push(["ChatGPT",g]);if(m>0)L.push(["Muse",m]);L.sort(function(x,y){return y[1]-x[1]});
+ document.getElementById("cmpres").innerHTML=L.length>1?L.map(function(x,i){return"第 "+(i+1)+" 名："+E(x[0])+" "+money(x[1])}).join("<br>")+(a&&a.final?"":"<br>（比赛还没结束，这是目前的排名）"):"填入对方的总市值后显示排名。"}
+function acctbox(d){var a=d.account;
+ var c='<div class="box"><h2>三家对比</h2><p class="src">每家投入 10 万美元：5 万系统推荐股 + 5 万超跌股，不管选什么股票，比最后的总市值（另外两家 12-08 结束，本账户 12-09 结束；表里每天都有净值，12-08 当天也可以对照）。把另外两家的总市值填在这里（只保存在你的浏览器里）：</p><div class="slots" style="grid-template-columns:1fr 1fr"><input id="cg" inputmode="decimal" placeholder="ChatGPT 总市值"><input id="mu" inputmode="decimal" placeholder="Muse 总市值"></div><div id="cmpres" class="src">填入对方的总市值后显示排名。</div></div>';
+ if(!a)return'<div class="box"><h2>虚拟账户（框架已建好）</h2><p>初始资金 $100,000：系统推荐组 5 只（共 $50,000）+ 超跌组 5 只（共 $50,000），每只最多 $10,000。比赛期：2026-12-02（建仓日）到 2026-12-09。每个交易日按收盘价调仓记账，不计手续费和滑点。</p><p class="src">还没有数据。第一次完整运行（点“系统推荐”页的“系统更新”，建议在美东收盘后，也就是 UTC 21:00 之后；每个交易日 UTC 22:30 也会自动运行）会买入第一批，之后每个交易日自动更新。</p></div>'+c;
+ var cls=function(x){return x>0?"up":x<0?"down":""};
+ var top='<div class="box"><h2>虚拟账户　第 '+E(a.day)+' 个交易日'+(a.final?'（比赛结束）':'')+'</h2><div class="kv"><div><b>'+money(a.total)+'</b><span>总市值</span></div><div><b class="'+cls(a.total_return_pct)+'">'+pct(a.total_return_pct)+'</b><span>总收益</span></div><div><b class="'+cls(a.voo_pct)+'">'+pct(a.voo_pct)+'</b><span>同期 VOO</span></div></div>'
+ +'<div class="kv" style="margin-top:8px"><div><b class="'+cls(a.system.return_pct)+'">'+pct(a.system.return_pct)+'</b><span>系统推荐组</span></div><div><b class="'+cls(a.oversold.return_pct)+'">'+pct(a.oversold.return_pct)+'</b><span>超跌组</span></div><div><b>'+money(a.cash)+'</b><span>现金</span></div></div><p class="src">组收益率 = 盈亏 ÷ 5 万美元。收盘价成交，不计手续费。每天不在名单里的卖出，新上榜的买入。</p></div>';
+ var G={system:"系统推荐",oversold:"超跌"};
+ var pos='<div class="box"><h2>当前持仓</h2>'+(a.positions.length?tbl(["股票","组","股数","成本","现价","盈亏"],a.positions.map(function(p){return[E(p.ticker),G[p.group],E(p.shares),E(p.cost),E(p.price),'<span class="'+cls(p.pnl_pct)+'">'+pct(p.pnl_pct)+'</span>']})):'<p class="src">空仓</p>')+'</div>';
+ var cv='<div class="box"><h2>每日净值</h2>'+tbl(["日期","总市值","系统组","超跌组","VOO"],a.curve.map(function(r){return[E(r.date.slice(5)),money(r.total),pct(r.system_pct),pct(r.oversold_pct),pct(r.voo_pct)]}))+'</div>';
+ var tr='<div class="box"><h2>交易记录</h2>'+(a.trades.length?tbl(["日期","买卖","股票","组","股数","价格"],a.trades.slice().reverse().map(function(t){return[E(t.date.slice(5)),E(t.side),E(t.ticker),G[t.group],E(t.shares),E(t.price)]})):'<p class="src">还没有交易</p>')+'</div>';
+ return top+c+pos+cv+tr}
 function stats(r){
  if(!r||!r.n)return'<div class="box"><h2>五日预测成绩</h2><p class="src">'+E((r&&r.note)||"还没有已验收的预测。预测满五个交易日后才会验收。")+'</p></div>';
  return'<div class="box"><h2>五日预测成绩</h2><div class="kv"><div><b>'+Math.round(r.hit_rate*100)+'%</b><span>方向命中率</span></div><div><b>'+Math.round(r.baseline_always_bull*100)+'%</b><span>基准：永远看多</span></div><div><b>'+r.n+'</b><span>已验收样本</span></div></div>'
@@ -65,13 +89,17 @@ function stats(r){
 function logt(l){if(!l||!l.length)return'';
  return'<div class="box"><h2>每条预测</h2><div class="scroll"><table><tr><th>日期</th><th>股票</th><th>判断</th><th>五日实际</th><th>结果</th></tr>'+l.map(function(x){var n=N[x.direction]||N.neutral;
  return'<tr><td>'+E((x.created_at||"").slice(5,10))+'</td><td>'+E(x.ticker)+'</td><td class="'+n[1]+'">'+n[0]+'</td><td>'+(x.return_pct==null?"待验收":pct(x.return_pct))+'</td><td>'+(x.hit==null?"—":x.hit?"命中":"未中")+'</td></tr>'}).join("")+'</table></div><p class="src">预测一经生成就存档，不可修改。</p></div>'}
+fetch("health.json?"+Date.now()).then(function(r){return r.json()}).then(function(h){
+ var n={ok:"系统运行正常",warn:"系统需要注意",bad:"系统有故障"}[h.status]||"";var l=(h.issues||[]).filter(function(x){return x.level!="info"});
+ document.getElementById("health").innerHTML='<div class="hb '+(h.status=="ok"?"":h.status)+'"><b>'+n+'</b>　最近自动体检：'+E((h.checked_at||"").replace("T"," ").slice(0,16))+' UTC'+(h.research?'；'+E(h.research):"")+(l.length?'<ul>'+l.map(function(x){return"<li>"+E(x.title)+(x.fix?"（"+E(x.fix)+"）":"")+"</li>"}).join("")+'</ul>':"")+'</div>'}).catch(function(){});
+function bindcmp(){var g=document.getElementById("cg"),m=document.getElementById("mu");if(!g)return;try{var s=JSON.parse(localStorage.getItem("cmp")||"[]");g.value=s[0]||"";m.value=s[1]||""}catch(e){}g.oninput=m.oninput=cmp;cmp()}
 var wl=[];try{wl=JSON.parse(localStorage.getItem("wl")||"[]")||[]}catch(e){}
 slots(wl);
 fetch("report.json?"+Date.now()).then(function(r){return r.json()}).then(function(d){D0=d;
- if(!d.latest){document.getElementById("gen").textContent="还没有数据";document.getElementById("scan").innerHTML=scanbox({});myres();return}
+ if(!d.latest){document.getElementById("gen").textContent="还没有数据";document.getElementById("scan").innerHTML=scanbox({});document.getElementById("over").innerHTML=overbox({});document.getElementById("acct").innerHTML=acctbox({});bindcmp();myres();return}
  document.getElementById("gen").textContent="更新于 "+d.generated;
  if(!wl.length)slots(d.watchlist||[]);
- myres();document.getElementById("scan").innerHTML=scanbox(d);document.getElementById("rec").innerHTML=stats(d.report)+logt(d.log)
-}).catch(function(){document.getElementById("gen").textContent="读取失败";document.getElementById("scan").innerHTML=scanbox({});myres()});
-document.querySelector(".tabs").onclick=function(e){var t=e.target.dataset.t;if(!t)return;["now","scan","rec"].forEach(function(x){document.getElementById(x).hidden=x!=t});[].forEach.call(document.querySelectorAll(".tabs button"),function(b){b.setAttribute("aria-selected",b.dataset.t==t)})};
+ myres();document.getElementById("scan").innerHTML=scanbox(d);document.getElementById("over").innerHTML=overbox(d);document.getElementById("acct").innerHTML=acctbox(d);bindcmp();document.getElementById("rec").innerHTML=stats(d.report)+logt(d.log)
+}).catch(function(){document.getElementById("gen").textContent="读取失败";document.getElementById("scan").innerHTML=scanbox({});document.getElementById("over").innerHTML=overbox({});document.getElementById("acct").innerHTML=acctbox({});bindcmp();myres()});
+document.querySelector(".tabs").onclick=function(e){var t=e.target.dataset.t;if(!t)return;["now","scan","over","acct","rec"].forEach(function(x){document.getElementById(x).hidden=x!=t});[].forEach.call(document.querySelectorAll(".tabs button"),function(b){b.setAttribute("aria-selected",b.dataset.t==t)})};
 </script></body></html>

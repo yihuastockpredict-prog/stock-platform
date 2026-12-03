@@ -26,8 +26,9 @@ PROMPT = """你是严谨的美股研究员。只能使用下面“数据快照�
 规则：
 - bull 和 bear 都必须至少一条，即使你的结论偏向一边，也要写出最强的反方理由。
 - 每条理由的 evidence 必须是快照里真实存在的字段名。
-- 理由里出现的数字必须与快照一致。
+- 理由里出现的数字必须与快照一致，原样照抄，不要自己改写或补小数位。
 - 数据缺失就写明“数据缺失”，不要猜。
+- 如果快照里有 oversold.why_fell，它来自联网检索、未经核实，只能当线索：引用时必须写明“据联网检索，未经核实”，并且不要复述其中的具体数字。
 - 置信度要克制：不确定就接近 0.5。
 数据快照：
 {snapshot}"""
@@ -65,8 +66,18 @@ def build_snapshot(ticker, asof, prov):
         "macro": prov["macro"](),                 # 如 Polymarket 事件概率
         "catalysts": prov["catalysts"](ticker),   # 财报日等
     }
+    snap = _round(snap)
     snap["_vol"] = daily_vol(c)
     return snap
+
+
+def _round(x):
+    """数字统一保留两位小数，免得 AI 把 21.524738735930924 这种长串原样抄给用户。"""
+    if isinstance(x, float):
+        return round(x, 2)
+    if isinstance(x, dict):
+        return {k: _round(v) for k, v in x.items()}
+    return x
 
 
 def flat(d, p=""):
@@ -120,7 +131,7 @@ def risk_plan(snap, direction, portfolio=()):
     p, v = snap["price"], snap["_vol"] or 0.02
     s5 = p * v * math.sqrt(5)                      # 五日典型波动幅度
     pos = min(0.08, max(0.02, 0.02 / v * 0.04))    # 波动越大仓位越小，限制在 2%–8%
-    overlap = [t for t in portfolio if t in SEMIS] if snap["ticker"] in SEMIS else []
+    overlap = [t for t in portfolio if t in SEMIS and t != snap["ticker"]] if snap["ticker"] in SEMIS else []
     if overlap:
         pos *= 0.7                                  # 持仓里已有同板块，仓位打七折
     plan = {"max_position_pct": round(pos * 100, 1), "overlap_with": overlap}
@@ -147,13 +158,15 @@ def calibrate(conf, conn):
 _cache = {}
 
 
-def predict(conn, ticker, asof, prov, llm, portfolio=(), horizon=5, source="watch"):
+def predict(conn, ticker, asof, prov, llm, portfolio=(), horizon=5, source="watch", extra=None):
     row = conn.execute("select * from predictions where ticker=? and substr(created_at,1,10)=? order by id desc limit 1",
                        (ticker, asof)).fetchone()
     if row:     # 同一天重复运行：直接用已存档的，不重复存、也不浪费 AI 额度
         return {"ok": True, "id": row["id"], "ticker": ticker, "direction": row["direction"],
                 "confidence": round(row["confidence"], 2), **json.loads(row["thesis_json"])}
     snap = build_snapshot(ticker, asof, prov)
+    if extra:
+        snap["oversold"] = extra
     shown = {k: v for k, v in snap.items() if not k.startswith("_")}
     prompt = PROMPT.format(ticker=ticker, horizon=horizon, snapshot=json.dumps(shown, ensure_ascii=False, default=str))
     key = hashlib.sha256((prompt + PROMPT_VERSION).encode()).hexdigest()
