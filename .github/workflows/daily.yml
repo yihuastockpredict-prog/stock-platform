@@ -41,6 +41,7 @@ jobs:
           git config user.name "daily-bot"
           git config user.email "daily-bot@users.noreply.github.com"
           git add preds.db report.json watchlist.json
+          [ -f account.json ] && git add account.json || true            
           git commit -m "daily update" || exit 0
           git pull --rebase --autostash || true
           git push
