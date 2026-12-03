@@ -1,0 +1,14 @@
+{
+ "start": "2026-12-02",
+ "end": "2026-12-09",
+ "cash": 100000,
+ "positions": {},
+ "trades": [],
+ "curve": [],
+ "realized": {
+  "system": 0.0,
+  "oversold": 0.0
+ },
+ "last_trade_date": null,
+ "voo0": null
+}
