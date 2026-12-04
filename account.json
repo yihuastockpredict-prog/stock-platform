@@ -1,48 +1,18 @@
 {
  "start": "2026-12-02",
  "end": "2026-12-09",
- "cash": 571.7099999999919,
+ "cash": 11649.86000518798,
  "positions": {
-  "FWONA": {
-   "group": "system",
-   "shares": 94,
-   "cost": 105.88,
-   "opened": "2026-12-03"
-  },
-  "ONC": {
-   "group": "system",
-   "shares": 22,
-   "cost": 438.91,
-   "opened": "2026-12-03"
-  },
-  "FWONK": {
-   "group": "system",
-   "shares": 91,
-   "cost": 109.79,
-   "opened": "2026-12-03"
-  },
   "KNTK": {
    "group": "system",
    "shares": 171,
    "cost": 58.16,
    "opened": "2026-12-03"
   },
-  "G": {
-   "group": "system",
-   "shares": 221,
-   "cost": 45.23,
-   "opened": "2026-12-03"
-  },
   "FLUT": {
    "group": "oversold",
    "shares": 140,
    "cost": 71.06,
-   "opened": "2026-12-03"
-  },
-  "TPB": {
-   "group": "oversold",
-   "shares": 199,
-   "cost": 50.09,
    "opened": "2026-12-03"
   },
   "PL": {
@@ -62,6 +32,30 @@
    "shares": 438,
    "cost": 22.8,
    "opened": "2026-12-03"
+  },
+  "ELAN": {
+   "group": "system",
+   "shares": 362,
+   "cost": 27.61,
+   "opened": "2026-12-04"
+  },
+  "AMG": {
+   "group": "system",
+   "shares": 24,
+   "cost": 402.77,
+   "opened": "2026-12-04"
+  },
+  "VNT": {
+   "group": "system",
+   "shares": 218,
+   "cost": 45.77,
+   "opened": "2026-12-04"
+  },
+  "ATAT": {
+   "group": "system",
+   "shares": 250,
+   "cost": 39.87,
+   "opened": "2026-12-04"
   }
  },
  "trades": [
@@ -154,6 +148,87 @@
    "shares": 438,
    "price": 22.8,
    "note": ""
+  },
+  {
+   "date": "2026-12-04",
+   "side": "卖出",
+   "ticker": "FWONA",
+   "group": "system",
+   "shares": 94,
+   "price": 106.8,
+   "note": "不在今日名单"
+  },
+  {
+   "date": "2026-12-04",
+   "side": "卖出",
+   "ticker": "ONC",
+   "group": "system",
+   "shares": 22,
+   "price": 451.11,
+   "note": "不在今日名单"
+  },
+  {
+   "date": "2026-12-04",
+   "side": "卖出",
+   "ticker": "FWONK",
+   "group": "system",
+   "shares": 91,
+   "price": 110.75,
+   "note": "不在今日名单"
+  },
+  {
+   "date": "2026-12-04",
+   "side": "卖出",
+   "ticker": "G",
+   "group": "system",
+   "shares": 221,
+   "price": 45.71,
+   "note": "不在今日名单"
+  },
+  {
+   "date": "2026-12-04",
+   "side": "卖出",
+   "ticker": "TPB",
+   "group": "oversold",
+   "shares": 199,
+   "price": 52.97,
+   "note": "不在今日名单"
+  },
+  {
+   "date": "2026-12-04",
+   "side": "买入",
+   "ticker": "ELAN",
+   "group": "system",
+   "shares": 362,
+   "price": 27.61,
+   "note": ""
+  },
+  {
+   "date": "2026-12-04",
+   "side": "买入",
+   "ticker": "AMG",
+   "group": "system",
+   "shares": 24,
+   "price": 402.77,
+   "note": ""
+  },
+  {
+   "date": "2026-12-04",
+   "side": "买入",
+   "ticker": "VNT",
+   "group": "system",
+   "shares": 218,
+   "price": 45.77,
+   "note": ""
+  },
+  {
+   "date": "2026-12-04",
+   "side": "买入",
+   "ticker": "ATAT",
+   "group": "system",
+   "shares": 250,
+   "price": 39.87,
+   "note": ""
   }
  ],
  "curve": [
@@ -166,12 +241,22 @@
    "oversold_value": 49887.47,
    "oversold_pnl": 0.0,
    "total": 100000.0
+  },
+  {
+   "date": "2026-12-04",
+   "cash": 11649.86,
+   "voo": 669.37,
+   "system_value": 49711.05,
+   "system_pnl": 707.35,
+   "oversold_value": 38004.86,
+   "oversold_pnl": -1341.58,
+   "total": 99365.77
   }
  ],
  "realized": {
-  "system": 0.0,
-  "oversold": 0.0
+  "system": 548.3197622680664,
+  "oversold": 573.1202429199212
  },
- "last_trade_date": "2026-12-03",
+ "last_trade_date": "2026-12-04",
  "voo0": 679.47998046875
 }
