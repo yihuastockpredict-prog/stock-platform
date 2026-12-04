@@ -1,14 +1,177 @@
 {
  "start": "2026-12-02",
  "end": "2026-12-09",
- "cash": 100000,
- "positions": {},
- "trades": [],
- "curve": [],
+ "cash": 571.7099999999919,
+ "positions": {
+  "FWONA": {
+   "group": "system",
+   "shares": 94,
+   "cost": 105.88,
+   "opened": "2026-12-03"
+  },
+  "ONC": {
+   "group": "system",
+   "shares": 22,
+   "cost": 438.91,
+   "opened": "2026-12-03"
+  },
+  "FWONK": {
+   "group": "system",
+   "shares": 91,
+   "cost": 109.79,
+   "opened": "2026-12-03"
+  },
+  "KNTK": {
+   "group": "system",
+   "shares": 171,
+   "cost": 58.16,
+   "opened": "2026-12-03"
+  },
+  "G": {
+   "group": "system",
+   "shares": 221,
+   "cost": 45.23,
+   "opened": "2026-12-03"
+  },
+  "FLUT": {
+   "group": "oversold",
+   "shares": 140,
+   "cost": 71.06,
+   "opened": "2026-12-03"
+  },
+  "TPB": {
+   "group": "oversold",
+   "shares": 199,
+   "cost": 50.09,
+   "opened": "2026-12-03"
+  },
+  "PL": {
+   "group": "oversold",
+   "shares": 820,
+   "cost": 12.19,
+   "opened": "2026-12-03"
+  },
+  "KRMN": {
+   "group": "oversold",
+   "shares": 298,
+   "cost": 33.52,
+   "opened": "2026-12-03"
+  },
+  "ENPH": {
+   "group": "oversold",
+   "shares": 438,
+   "cost": 22.8,
+   "opened": "2026-12-03"
+  }
+ },
+ "trades": [
+  {
+   "date": "2026-12-03",
+   "side": "买入",
+   "ticker": "FWONA",
+   "group": "system",
+   "shares": 94,
+   "price": 105.88,
+   "note": ""
+  },
+  {
+   "date": "2026-12-03",
+   "side": "买入",
+   "ticker": "ONC",
+   "group": "system",
+   "shares": 22,
+   "price": 438.91,
+   "note": ""
+  },
+  {
+   "date": "2026-12-03",
+   "side": "买入",
+   "ticker": "FWONK",
+   "group": "system",
+   "shares": 91,
+   "price": 109.79,
+   "note": ""
+  },
+  {
+   "date": "2026-12-03",
+   "side": "买入",
+   "ticker": "KNTK",
+   "group": "system",
+   "shares": 171,
+   "price": 58.16,
+   "note": ""
+  },
+  {
+   "date": "2026-12-03",
+   "side": "买入",
+   "ticker": "G",
+   "group": "system",
+   "shares": 221,
+   "price": 45.23,
+   "note": ""
+  },
+  {
+   "date": "2026-12-03",
+   "side": "买入",
+   "ticker": "FLUT",
+   "group": "oversold",
+   "shares": 140,
+   "price": 71.06,
+   "note": ""
+  },
+  {
+   "date": "2026-12-03",
+   "side": "买入",
+   "ticker": "TPB",
+   "group": "oversold",
+   "shares": 199,
+   "price": 50.09,
+   "note": ""
+  },
+  {
+   "date": "2026-12-03",
+   "side": "买入",
+   "ticker": "PL",
+   "group": "oversold",
+   "shares": 820,
+   "price": 12.19,
+   "note": ""
+  },
+  {
+   "date": "2026-12-03",
+   "side": "买入",
+   "ticker": "KRMN",
+   "group": "oversold",
+   "shares": 298,
+   "price": 33.52,
+   "note": ""
+  },
+  {
+   "date": "2026-12-03",
+   "side": "买入",
+   "ticker": "ENPH",
+   "group": "oversold",
+   "shares": 438,
+   "price": 22.8,
+   "note": ""
+  }
+ ],
+ "curve": [
+  {
+   "date": "2026-12-03",
+   "cash": 571.71,
+   "voo": 679.48,
+   "system_value": 49540.82,
+   "system_pnl": 0.0,
+   "oversold_value": 49887.47,
+   "oversold_pnl": 0.0,
+   "total": 100000.0
+  }
+ ],
  "realized": {
   "system": 0.0,
   "oversold": 0.0
  },
- "last_trade_date": null,
- "voo0": null
+ "last_trade_date": "2026-12-03",
+ "voo0": 679.47998046875
 }
