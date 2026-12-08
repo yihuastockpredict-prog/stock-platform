@@ -1,7 +1,7 @@
 {
  "start": "2026-12-02",
  "end": "2026-12-09",
- "cash": 11649.86000518798,
+ "cash": 1787.7901907348532,
  "positions": {
   "KNTK": {
    "group": "system",
@@ -33,29 +33,35 @@
    "cost": 22.8,
    "opened": "2026-12-03"
   },
-  "ELAN": {
-   "group": "system",
-   "shares": 362,
-   "cost": 27.61,
-   "opened": "2026-12-04"
-  },
-  "AMG": {
-   "group": "system",
-   "shares": 24,
-   "cost": 402.77,
-   "opened": "2026-12-04"
-  },
-  "VNT": {
-   "group": "system",
-   "shares": 218,
-   "cost": 45.77,
-   "opened": "2026-12-04"
-  },
   "ATAT": {
    "group": "system",
    "shares": 250,
    "cost": 39.87,
    "opened": "2026-12-04"
+  },
+  "BOX": {
+   "group": "system",
+   "shares": 203,
+   "cost": 49.06,
+   "opened": "2026-12-07"
+  },
+  "TRGP": {
+   "group": "system",
+   "shares": 32,
+   "cost": 309.38,
+   "opened": "2026-12-07"
+  },
+  "R": {
+   "group": "system",
+   "shares": 33,
+   "cost": 295.84,
+   "opened": "2026-12-07"
+  },
+  "CRDO": {
+   "group": "oversold",
+   "shares": 105,
+   "cost": 94.99,
+   "opened": "2026-12-07"
   }
  },
  "trades": [
@@ -229,6 +235,69 @@
    "shares": 250,
    "price": 39.87,
    "note": ""
+  },
+  {
+   "date": "2026-12-07",
+   "side": "卖出",
+   "ticker": "ELAN",
+   "group": "system",
+   "shares": 362,
+   "price": 28.02,
+   "note": "不在今日名单"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "卖出",
+   "ticker": "AMG",
+   "group": "system",
+   "shares": 24,
+   "price": 398.9,
+   "note": "不在今日名单"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "卖出",
+   "ticker": "VNT",
+   "group": "system",
+   "shares": 218,
+   "price": 45.95,
+   "note": "不在今日名单"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "买入",
+   "ticker": "BOX",
+   "group": "system",
+   "shares": 203,
+   "price": 49.06,
+   "note": ""
+  },
+  {
+   "date": "2026-12-07",
+   "side": "买入",
+   "ticker": "TRGP",
+   "group": "system",
+   "shares": 32,
+   "price": 309.38,
+   "note": ""
+  },
+  {
+   "date": "2026-12-07",
+   "side": "买入",
+   "ticker": "R",
+   "group": "system",
+   "shares": 33,
+   "price": 295.84,
+   "note": ""
+  },
+  {
+   "date": "2026-12-07",
+   "side": "买入",
+   "ticker": "CRDO",
+   "group": "oversold",
+   "shares": 105,
+   "price": 94.99,
+   "note": ""
   }
  ],
  "curve": [
@@ -251,12 +320,22 @@
    "oversold_value": 38004.86,
    "oversold_pnl": -1341.58,
    "total": 99365.77
+  },
+  {
+   "date": "2026-12-07",
+   "cash": 1787.79,
+   "voo": 662.89,
+   "system_value": 49721.07,
+   "system_pnl": 829.25,
+   "oversold_value": 46755.09,
+   "oversold_pnl": -2565.3,
+   "total": 98263.95
   }
  ],
  "realized": {
-  "system": 548.3197622680664,
+  "system": 643.0999478149413,
   "oversold": 573.1202429199212
  },
- "last_trade_date": "2026-12-04",
+ "last_trade_date": "2026-12-07",
  "voo0": 679.47998046875
 }
