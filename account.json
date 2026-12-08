@@ -1,18 +1,12 @@
 {
  "start": "2026-12-02",
  "end": "2026-12-09",
- "cash": 1787.7901907348532,
+ "cash": 1726.5293362426619,
  "positions": {
   "KNTK": {
    "group": "system",
    "shares": 171,
    "cost": 58.16,
-   "opened": "2026-12-03"
-  },
-  "FLUT": {
-   "group": "oversold",
-   "shares": 140,
-   "cost": 71.06,
    "opened": "2026-12-03"
   },
   "PL": {
@@ -39,29 +33,35 @@
    "cost": 39.87,
    "opened": "2026-12-04"
   },
-  "BOX": {
+  "VIK": {
    "group": "system",
-   "shares": 203,
-   "cost": 49.06,
-   "opened": "2026-12-07"
+   "shares": 98,
+   "cost": 101.1,
+   "opened": "2026-12-08"
   },
-  "TRGP": {
+  "TDC": {
    "group": "system",
-   "shares": 32,
-   "cost": 309.38,
-   "opened": "2026-12-07"
+   "shares": 277,
+   "cost": 36.06,
+   "opened": "2026-12-08"
   },
-  "R": {
+  "PAYC": {
    "group": "system",
-   "shares": 33,
-   "cost": 295.84,
-   "opened": "2026-12-07"
+   "shares": 38,
+   "cost": 261.98,
+   "opened": "2026-12-08"
   },
-  "CRDO": {
+  "ARM": {
    "group": "oversold",
-   "shares": 105,
-   "cost": 94.99,
-   "opened": "2026-12-07"
+   "shares": 65,
+   "cost": 153.43,
+   "opened": "2026-12-08"
+  },
+  "FICO": {
+   "group": "oversold",
+   "shares": 15,
+   "cost": 644.11,
+   "opened": "2026-12-08"
   }
  },
  "trades": [
@@ -298,6 +298,96 @@
    "shares": 105,
    "price": 94.99,
    "note": ""
+  },
+  {
+   "date": "2026-12-08",
+   "side": "卖出",
+   "ticker": "FLUT",
+   "group": "oversold",
+   "shares": 140,
+   "price": 71.24,
+   "note": "不在今日名单"
+  },
+  {
+   "date": "2026-12-08",
+   "side": "卖出",
+   "ticker": "BOX",
+   "group": "system",
+   "shares": 203,
+   "price": 49.85,
+   "note": "不在今日名单"
+  },
+  {
+   "date": "2026-12-08",
+   "side": "卖出",
+   "ticker": "TRGP",
+   "group": "system",
+   "shares": 32,
+   "price": 314.63,
+   "note": "不在今日名单"
+  },
+  {
+   "date": "2026-12-08",
+   "side": "卖出",
+   "ticker": "R",
+   "group": "system",
+   "shares": 33,
+   "price": 294.68,
+   "note": "不在今日名单"
+  },
+  {
+   "date": "2026-12-08",
+   "side": "卖出",
+   "ticker": "CRDO",
+   "group": "oversold",
+   "shares": 105,
+   "price": 90.85,
+   "note": "不在今日名单"
+  },
+  {
+   "date": "2026-12-08",
+   "side": "买入",
+   "ticker": "VIK",
+   "group": "system",
+   "shares": 98,
+   "price": 101.1,
+   "note": ""
+  },
+  {
+   "date": "2026-12-08",
+   "side": "买入",
+   "ticker": "TDC",
+   "group": "system",
+   "shares": 277,
+   "price": 36.06,
+   "note": ""
+  },
+  {
+   "date": "2026-12-08",
+   "side": "买入",
+   "ticker": "PAYC",
+   "group": "system",
+   "shares": 38,
+   "price": 261.98,
+   "note": ""
+  },
+  {
+   "date": "2026-12-08",
+   "side": "买入",
+   "ticker": "ARM",
+   "group": "oversold",
+   "shares": 65,
+   "price": 153.43,
+   "note": ""
+  },
+  {
+   "date": "2026-12-08",
+   "side": "买入",
+   "ticker": "FICO",
+   "group": "oversold",
+   "shares": 15,
+   "price": 644.11,
+   "note": ""
   }
  ],
  "curve": [
@@ -330,12 +420,22 @@
    "oversold_value": 46755.09,
    "oversold_pnl": -2565.3,
    "total": 98263.95
+  },
+  {
+   "date": "2026-12-08",
+   "cash": 1726.53,
+   "voo": 665.88,
+   "system_value": 50095.12,
+   "system_pnl": 1263.79,
+   "oversold_value": 46661.1,
+   "oversold_pnl": -2781.04,
+   "total": 98482.75
   }
  ],
  "realized": {
-  "system": 643.0999478149413,
-  "oversold": 573.1202429199212
+  "system": 933.1895526123051,
+  "oversold": 163.61978363037065
  },
- "last_trade_date": "2026-12-07",
+ "last_trade_date": "2026-12-08",
  "voo0": 679.47998046875
 }
