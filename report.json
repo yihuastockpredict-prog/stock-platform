@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24",
+ "generated": "2026-12-25",
  "watchlist": [
   "AMD",
   "NVDA",
@@ -7,22 +7,22 @@
   "VOO",
   "MU"
  ],
- "newly_evaluated": 2,
+ "newly_evaluated": 8,
  "report": {
-  "n": 93,
-  "hit_rate": 0.269,
+  "n": 101,
+  "hit_rate": 0.277,
   "hit_rate_95ci": [
-   0.189,
-   0.367
+   0.199,
+   0.371
   ],
-  "baseline_always_bull": 0.473,
-  "baseline_market_up": 0.495,
-  "avg_excess_return_pct": -2.209,
-  "brier": 0.268,
+  "baseline_always_bull": 0.475,
+  "baseline_market_up": 0.535,
+  "avg_excess_return_pct": -2.154,
+  "brier": 0.267,
   "enough_samples": true,
   "note": ""
  },
- "llm_model": "gemini-3.5-flash",
+ "llm_model": "gemini-3-flash-preview",
  "latest": {
   "AMD": {
    "ok": false,
@@ -32,26 +32,26 @@
    ]
   },
   "NVDA": {
-   "ok": true,
+   "ok": false,
    "ticker": "NVDA",
-   "id": 115,
+   "errors": [
+    "TimeoutError: The read operation timed out"
+   ]
+  },
+  "QQQ": {
+   "ok": true,
+   "ticker": "QQQ",
+   "id": 125,
    "direction": "neutral",
-   "confidence": 0.51,
+   "confidence": 0.5,
    "source": "watch",
-   "summary": "基本面强劲且短期反弹 14.22%，但股价 140.81 仍压制在中期均线 168.8 与长期均线 198.29 下方，叠加评级、宏观及财报数据缺失，未来五个交易日方向判断为中性。",
+   "summary": "QQQ 当前价格 680.84 处于 672.84 与 688.55 之间，呈现短强长弱格局且宏观与催化剂数据缺失，短期走势维持中性判断。",
    "bull": [
     {
-     "text": "基本面表现强劲，营收同比增长达 103.2%，毛利率为 74.8%，年度自由现金流为 102718.0 百万美元，且稀释股本同比变化为 -1.2%。",
+     "text": "当前价格 680.84 高于短期均线参考值 672.84，近期涨幅达 2.02%，且动量指标为 59.8，显示短期走势有所企稳回暖。",
      "evidence": [
-      "fund.revenue_yoy_pct",
-      "fund.gross_margin_pct",
-      "fund.fcf_annual_usd_m",
-      "fund.diluted_shares_yoy_pct"
-     ]
-    },
-    {
-     "text": "近期股价出现反弹动能，短期涨跌幅为 14.22%，相对强弱指标为 43.56，尚未进入过热区间。",
-     "evidence": [
+      "price",
+      "tech.sma50",
       "tech.ret_5d_pct",
       "tech.rsi14"
      ]
@@ -59,59 +59,7 @@
    ],
    "bear": [
     {
-     "text": "技术趋势依然偏弱，当前股价 140.81 明显低于中期均线 168.8 与长期均线 198.29，且前期中期累计跌幅达 -38.03%，上方均线构成压力。",
-     "evidence": [
-      "price",
-      "tech.sma50",
-      "tech.sma200",
-      "tech.ret_60d_pct"
-     ]
-    },
-    {
-     "text": "评级、宏观事件与财报日历均处于数据缺失状态，缺乏明确催化剂与外部指引，增加短期走势不确定性。",
-     "evidence": [
-      "analyst.note",
-      "macro.note",
-      "catalysts.note"
-     ]
-    }
-   ],
-   "risk": {
-    "max_position_pct": 1.4,
-    "overlap_with": [
-     "AMD",
-     "MU"
-    ],
-    "note": "中性：等待更明确信号"
-   }
-  },
-  "QQQ": {
-   "ok": true,
-   "ticker": "QQQ",
-   "id": 116,
-   "direction": "neutral",
-   "confidence": 0.5,
-   "source": "watch",
-   "summary": "QQQ 短线反弹站上 673.8 但仍受制于 688.19 下方压力且多项数据缺失，未来五个交易日方向判断维持中性。",
-   "bull": [
-    {
-     "text": "当前价格 677.26 高于短期均线参考值 673.8，且近期涨跌幅为 6.0%，显示短线具备一定反弹动能。",
-     "evidence": [
-      "price",
-      "tech.sma50",
-      "tech.ret_5d_pct"
-     ]
-    },
-    {
-     "text": "相对强弱指标读数为 51.71，处于中性偏稳区间，短期尚未出现明显超买压力。",
-     "evidence": [
-      "tech.rsi14"
-     ]
-    }
-   ],
-   "bear": [
-    {
-     "text": "当前价格 677.26 仍低于长期均线参考值 688.19，且前期阶段涨跌幅为 -8.22%，中期走势仍面临上方压制。",
+     "text": "当前价格 680.84 仍低于长期均线参考值 688.55，且中期累计涨跌幅为 -7.97%，反映中长期趋势仍面临上方压制。",
      "evidence": [
       "price",
       "tech.sma200",
@@ -119,9 +67,8 @@
      ]
     },
     {
-     "text": "评级数据源、宏观事件数据源与财报日历均显示数据缺失，且该标的为 ETF 无单独财报，缺乏基本面与事件面催化确认。",
+     "text": "评级、宏观事件与财报日历均提示数据缺失，缺乏外部催化剂与基本面验证。",
      "evidence": [
-      "fund.note",
       "analyst.note",
       "macro.note",
       "catalysts.note"
@@ -137,14 +84,22 @@
   "VOO": {
    "ok": true,
    "ticker": "VOO",
-   "id": 117,
-   "direction": "neutral",
-   "confidence": 0.5,
+   "id": 126,
+   "direction": "bull",
+   "confidence": 0.53,
    "source": "watch",
-   "summary": "短期涨幅达 5.56% 带来一定反弹动能，但当前价格 675.39 仍低于均线阻力 679.57 与 677.39 且多项宏观与评级数据缺失，短期方向保持中性判断。",
+   "summary": "VOO 当前价格 680.68 位于均线上方且短期动能偏强，但中期收益率仍为 -2.88% 且外部基本面与宏观数据缺失，整体谨慎偏多。",
    "bull": [
     {
-     "text": "近期涨幅达到 5.56%，显示短期反弹动能较强；相对强弱指标为 48.03，处于中性区域，尚未进入超买状态。",
+     "text": "当前价格 680.68 高于均线 679.03 与 677.68，技术形态偏强。",
+     "evidence": [
+      "price",
+      "tech.sma50",
+      "tech.sma200"
+     ]
+    },
+    {
+     "text": "近期涨幅为 2.99%，相对强弱指标为 55.72，短期动能偏积极且未进入过热区间。",
      "evidence": [
       "tech.ret_5d_pct",
       "tech.rsi14"
@@ -153,12 +108,15 @@
    ],
    "bear": [
     {
-     "text": "当前价格 675.39 仍低于均线水平 679.57 与 677.39，且中期回报为 -3.85%，趋势仍面临压力；此外评级、宏观事件与财报日历均存在数据缺失。",
+     "text": "中期收益率为 -2.88%，反映此前阶段仍偏弱，反弹持续性存疑。",
      "evidence": [
-      "price",
-      "tech.sma50",
-      "tech.sma200",
-      "tech.ret_60d_pct",
+      "tech.ret_60d_pct"
+     ]
+    },
+    {
+     "text": "基本面与外部信息存在数据缺失：ETF无单独财报，且评级、宏观事件及财报日历数据源均未接入，无法排除潜在风险。",
+     "evidence": [
+      "fund.note",
       "analyst.note",
       "macro.note",
       "catalysts.note"
@@ -168,31 +126,39 @@
    "risk": {
     "max_position_pct": 5.8,
     "overlap_with": [],
-    "note": "中性：等待更明确信号"
+    "buy_low": 670.12,
+    "buy_high": 680.68,
+    "stop": 649.01
    }
   },
   "MU": {
    "ok": true,
    "ticker": "MU",
-   "id": 118,
+   "id": 127,
    "direction": "bear",
    "confidence": 0.53,
    "source": "watch",
-   "summary": "技术面处于空头排列且多类外部催化数据缺失，短期偏向谨慎看空，但高毛利与充沛现金流提供一定支撑。",
+   "summary": "技术面呈弱势下行且评级、宏观与催化数据缺失，尽管现金流与毛利率表现强劲，短期方向仍偏谨慎看空。",
    "bull": [
     {
-     "text": "公司盈利与现金流表现强劲，毛利率达到 61.0%，年度自由现金流为 58963.0 百万美元，营收同比增长 37.5%，同时相对强弱指标处于 51.05 的中性水平，尚未进入超买区间。",
+     "text": "公司盈利与现金流表现强劲，毛利率为 61.0%，年度自由现金流达 58963.0 百万美元，营收同比增长 37.5%（但营收统计截止日期较早）。",
      "evidence": [
       "fund.gross_margin_pct",
       "fund.fcf_annual_usd_m",
       "fund.revenue_yoy_pct",
+      "fund.revenue_period_end"
+     ]
+    },
+    {
+     "text": "相对强弱指标为 53.69，处于中性区间，短期连续下跌后存在一定技术面企稳可能。",
+     "evidence": [
       "tech.rsi14"
      ]
     }
    ],
    "bear": [
     {
-     "text": "技术面走势偏弱，当前股价 771.03 均低于短期均线 779.32 与长期均线 808.33，近期跌幅为 -3.84%，中期累计跌幅达 -27.61%。",
+     "text": "当前股价 760.19 低于中期均线 776.24 与长期均线 810.04，且近期与中期跌幅分别为 -11.59% 与 -28.63%，下行趋势显著。",
      "evidence": [
       "price",
       "tech.sma50",
@@ -202,9 +168,8 @@
      ]
     },
     {
-     "text": "营收增速对应的报告期较为久远，摊薄股本同比增加 1.6%，且分析师评级、宏观事件及财报日历均数据缺失，缺乏短期向上催化依据。",
+     "text": "稀释股本同比增长 1.6% 带来轻微稀释，且评级、宏观事件及财报日历均数据缺失，缺乏明确利好催化。",
      "evidence": [
-      "fund.revenue_period_end",
       "fund.diluted_shares_yoy_pct",
       "analyst.note",
       "macro.note",
@@ -219,14 +184,14 @@
      "NVDA"
     ],
     "note": "看空：不建议新买入，已持有可考虑减仓",
-    "stop": 929.8
+    "stop": 916.76
    }
   }
  },
  "scan": [
   {
    "ok": false,
-   "ticker": "CACI",
+   "ticker": "IBM",
    "errors": [
     "TimeoutError: The read operation timed out"
    ],
@@ -236,449 +201,115 @@
     "50日线在200日线上方",
     "RSI 处于健康区间"
    ],
-   "rsi": 54.7,
-   "ret20_pct": 18.8,
-   "price": 716.5
+   "rsi": 61.1,
+   "ret20_pct": 16.9,
+   "price": 284.53
   },
   {
-   "ok": true,
-   "ticker": "CHKP",
-   "id": 119,
-   "direction": "bull",
-   "confidence": 0.53,
-   "source": "scan",
-   "summary": "CHKP 技术面多头排列且基本面现金流稳健，但短期上涨 12.02% 后存在均值回归压力且评级、宏观及财报催化数据缺失，未来五个交易日谨慎偏多。",
-   "bull": [
-    {
-     "text": "当前股价 185.06 高于五十日均线 158.17 与两百日均线 139.5，且相对强弱指标为 58.94，呈现多头趋势且动量尚未进入极端超买区间。",
-     "evidence": [
-      "price",
-      "tech.sma50",
-      "tech.sma200",
-      "tech.rsi14"
-     ]
-    },
-    {
-     "text": "基本面表现稳健，营收同比增长 6.3%，年度自由现金流为 1172.8 百万美元，稀释股本同比变动为 -3.1%，具备盈利与股东回报支撑。",
-     "evidence": [
-      "fund.revenue_yoy_pct",
-      "fund.fcf_annual_usd_m",
-      "fund.diluted_shares_yoy_pct"
-     ]
-    }
+   "ok": false,
+   "ticker": "CACI",
+   "errors": [
+    "TimeoutError: The read operation timed out"
    ],
-   "bear": [
-    {
-     "text": "短期及中期涨幅已较大，近五个交易日上涨 12.02%，近六十个交易日上涨 45.8%，股价 185.06 显著高于五十日均线 158.17 与两百日均线 139.5，存在技术面乖离及获利回吐风险。",
-     "evidence": [
-      "tech.ret_5d_pct",
-      "tech.ret_60d_pct",
-      "price",
-      "tech.sma50",
-      "tech.sma200"
-     ]
-    },
-    {
-     "text": "分析师评级、宏观事件及财报日历目前均处于数据缺失状态，且营收同比增速 6.3% 相对温和，若缺乏催化因素支撑，高位继续上行的持续性存疑。",
-     "evidence": [
-      "analyst.note",
-      "macro.note",
-      "catalysts.note",
-      "fund.revenue_yoy_pct"
-     ]
-    }
-   ],
-   "risk": {
-    "max_position_pct": 3.3,
-    "overlap_with": [],
-    "buy_low": 179.99,
-    "buy_high": 185.06,
-    "stop": 169.84
-   },
-   "score": 102.5,
+   "score": 101.5,
    "why": [
     "站上50日线",
     "50日线在200日线上方",
     "RSI 处于健康区间"
    ],
-   "rsi": 58.9,
-   "ret20_pct": 16.1,
-   "price": 185.06
+   "rsi": 46.7,
+   "ret20_pct": 14.0,
+   "price": 705.56
   },
   {
-   "ok": true,
-   "ticker": "IBM",
-   "id": 120,
-   "direction": "bull",
-   "confidence": 0.54,
-   "source": "scan",
-   "summary": "IBM 股价 280.08 处于均线 253.36 与 245.95 上方且相对强弱指标为 54.33，短期趋势偏多但因前期涨幅达 27.31% 且分析师、宏观与催化数据缺失，短线谨慎看多。",
-   "bull": [
-    {
-     "text": "当前股价 280.08 高于中期均线 253.36 与长期均线 245.95，近期及前期累计涨幅分别为 4.6% 与 27.31%，且相对强弱指标为 54.33，处于温和偏强区间而未进入极端超买，趋势动能偏多。",
-     "evidence": [
-      "price",
-      "tech.sma50",
-      "tech.sma200",
-      "tech.ret_5d_pct",
-      "tech.ret_60d_pct",
-      "tech.rsi14"
-     ]
-    },
-    {
-     "text": "基本面保持稳健，营收同比增长 4.7%，毛利率为 56.8%，年度自由现金流为 12102.0 百万美元，为股价提供支撑。",
-     "evidence": [
-      "fund.revenue_yoy_pct",
-      "fund.gross_margin_pct",
-      "fund.fcf_annual_usd_m"
-     ]
-    }
+   "ok": false,
+   "ticker": "VSTS",
+   "errors": [
+    "数字 50 在快照中找不到",
+    "数字 200 在快照中找不到",
+    "数字 60 在快照中找不到",
+    "数字 5 在快照中找不到"
    ],
-   "bear": [
-    {
-     "text": "前期累计涨幅已达 27.31% 且近期上涨 4.6%，当前股价 280.08 明显偏离中期均线 253.36 与长期均线 245.95，短线存在获利回吐与均值回归压力；同时稀释股本同比增长 1.2%，营收同比增速仅 4.7%。",
-     "evidence": [
-      "tech.ret_60d_pct",
-      "tech.ret_5d_pct",
-      "price",
-      "tech.sma50",
-      "tech.sma200",
-      "fund.diluted_shares_yoy_pct",
-      "fund.revenue_yoy_pct"
-     ]
-    },
-    {
-     "text": "分析师评级、宏观事件及财报催化日历均处于数据缺失状态，缺乏外部催化剂与风险事件指引，短线波动存在不确定性。",
-     "evidence": [
-      "analyst.note",
-      "macro.note",
-      "catalysts.note"
-     ]
-    }
+   "score": 101.0,
+   "why": [
+    "站上50日线",
+    "50日线在200日线上方",
+    "RSI 处于健康区间"
    ],
-   "risk": {
-    "max_position_pct": 3.7,
-    "overlap_with": [],
-    "buy_low": 273.22,
-    "buy_high": 280.08,
-    "stop": 259.5
-   },
-   "score": 102.5,
+   "rsi": 52.4,
+   "ret20_pct": 13.5,
+   "price": 16.73
+  },
+  {
+   "ok": false,
+   "ticker": "CHKP",
+   "errors": [
+    "evidence 字段不存在: tech",
+    "evidence 字段不存在: fund",
+    "evidence 字段不存在: tech",
+    "evidence 字段不存在: analyst"
+   ],
+   "score": 100.8,
    "why": [
     "站上50日线",
     "50日线在200日线上方",
     "RSI 处于健康区间"
    ],
    "rsi": 54.3,
-   "ret20_pct": 18.9,
-   "price": 280.08
+   "ret20_pct": 13.3,
+   "price": 185.56
   },
   {
-   "ok": true,
-   "ticker": "TAC",
-   "id": 121,
-   "direction": "bull",
-   "confidence": 0.54,
-   "source": "scan",
-   "summary": "技术面均线与动量指标偏多但累计涨幅较大，且基本面、评级、宏观及催化剂数据缺失，短期温和看多。",
-   "bull": [
-    {
-     "text": "当前股价 15.58 高于中期均线 13.53 与长期均线 13.06，且中期均线位于长期均线上方，技术面呈偏多格局。",
-     "evidence": [
-      "price",
-      "tech.sma50",
-      "tech.sma200"
-     ]
-    },
-    {
-     "text": "近期短期涨幅为 5.84%，波段累计涨幅为 32.15%，相对强弱指标为 61.77，显示上行动能延续。",
-     "evidence": [
-      "tech.ret_5d_pct",
-      "tech.ret_60d_pct",
-      "tech.rsi14"
-     ]
-    }
+   "ok": false,
+   "ticker": "TS",
+   "errors": [
+    "evidence 字段不存在: sma50",
+    "evidence 字段不存在: sma200",
+    "evidence 字段不存在: ret_5d_pct",
+    "数字 50 在快照中找不到",
+    "数字 200 在快照中找不到",
+    "数字 5 在快照中找不到",
+    "evidence 字段不存在: rsi14",
+    "evidence 字段不存在: fund",
+    "evidence 字段不存在: analyst",
+    "evidence 字段不存在: macro",
+    "evidence 字段不存在: catalysts",
+    "数字 14 在快照中找不到"
    ],
-   "bear": [
-    {
-     "text": "前期波段涨幅已达 32.15% 且短期上涨 5.84%，相对强弱指标处于 61.77 的偏高位置，短期存在获利了结与回调风险。",
-     "evidence": [
-      "tech.ret_60d_pct",
-      "tech.ret_5d_pct",
-      "tech.rsi14"
-     ]
-    },
-    {
-     "text": "财报基本面、分析师评级、宏观事件及催化剂日历均提示数据缺失，缺乏非技术面因素的支撑验证。",
-     "evidence": [
-      "fund.note",
-      "analyst.note",
-      "macro.note",
-      "catalysts.note"
-     ]
-    }
-   ],
-   "risk": {
-    "max_position_pct": 3.3,
-    "overlap_with": [],
-    "buy_low": 15.15,
-    "buy_high": 15.58,
-    "stop": 14.3
-   },
-   "score": 102.5,
+   "score": 100.4,
    "why": [
     "站上50日线",
     "50日线在200日线上方",
     "RSI 处于健康区间"
    ],
-   "rsi": 61.8,
-   "ret20_pct": 22.3,
-   "price": 15.58
-  },
-  {
-   "ok": true,
-   "ticker": "TME",
-   "id": 122,
-   "direction": "bull",
-   "confidence": 0.54,
-   "source": "scan",
-   "summary": "技术面中长期趋势偏多且指标处于中性偏强区间，但短期小幅回撤叠加基本面、评级、宏观及催化剂数据缺失，对短期方向保持谨慎看多。",
-   "bull": [
-    {
-     "text": "当前股价为 10.52，明显高于两条移动平均线参考值 9.39 与 9.18，且中期累计收益率为 25.69%，显示中长期趋势维持多头格局。",
-     "evidence": [
-      "price",
-      "tech.sma50",
-      "tech.sma200",
-      "tech.ret_60d_pct"
-     ]
-    },
-    {
-     "text": "相对强弱指标读数为 53.41，处于中性偏强区间，尚未进入过热超买区域，保留后续上行空间。",
-     "evidence": [
-      "tech.rsi14"
-     ]
-    }
-   ],
-   "bear": [
-    {
-     "text": "近期短期收益率为 -1.31%，在前期累计上涨 25.69% 的背景下出现小幅回撤，短期上行动能有所放缓。",
-     "evidence": [
-      "tech.ret_5d_pct",
-      "tech.ret_60d_pct"
-     ]
-    },
-    {
-     "text": "财报基本面、分析师评级、宏观事件及财报日历均显示数据缺失，缺乏基本面与事件催化配合，不确定性较高。",
-     "evidence": [
-      "fund.note",
-      "analyst.note",
-      "macro.note",
-      "catalysts.note"
-     ]
-    }
-   ],
-   "risk": {
-    "max_position_pct": 3.4,
-    "overlap_with": [],
-    "buy_low": 10.24,
-    "buy_high": 10.52,
-    "stop": 9.69
-   },
-   "score": 102.5,
-   "why": [
-    "站上50日线",
-    "50日线在200日线上方",
-    "RSI 处于健康区间"
-   ],
-   "rsi": 53.4,
-   "ret20_pct": 17.3,
-   "price": 10.52
+   "rsi": 65.0,
+   "ret20_pct": 12.9,
+   "price": 62.47
   }
  ],
  "scan_info": {
   "scorer": "base",
   "universe": 7174,
-  "scanned": 2057,
+  "scanned": 2036,
   "failed": 1,
-  "illiquid": 4552,
+  "illiquid": 4573,
   "short": 564,
-  "oversold_candidates": 380
+  "oversold_candidates": 293
  },
  "oversold": [
   {
-   "ok": true,
-   "ticker": "VICR",
-   "id": 123,
-   "direction": "neutral",
-   "confidence": 0.5,
-   "source": "oversold",
-   "summary": "技术面仍处弱势且宏观、评级与催化事件数据缺失，但强劲的基本面与 -65.1% 回撤后的超卖状态提供支撑，未来五个交易日方向判断为中性。",
-   "bull": [
-    {
-     "text": "基本面表现强劲，营收同比增长 78.5%，毛利率达 68.3%，年度自由现金流为 119.2 百万美元，且稀释股本同比仅增长 0.6%。",
-     "evidence": [
-      "fund.revenue_yoy_pct",
-      "fund.gross_margin_pct",
-      "fund.fcf_annual_usd_m",
-      "fund.diluted_shares_yoy_pct"
-     ]
-    },
-    {
-     "text": "股价累计回撤达 -65.1%，相对强弱指标降至 35.14（超卖模型数值为 35.1），已通过 4 项超卖筛选标准，具备超跌反弹条件。",
-     "evidence": [
-      "oversold.drawdown_pct",
-      "tech.rsi14",
-      "oversold.rsi",
-      "oversold.criteria_passed"
-     ]
-    }
-   ],
-   "bear": [
-    {
-     "text": "技术面维持弱势下行趋势，当前股价 132.5 显著低于短期均线 159.02 与长期均线 222.66，近期与中期涨跌幅分别为 -3.29% 与 -54.42%。",
-     "evidence": [
-      "price",
-      "tech.sma50",
-      "tech.sma200",
-      "tech.ret_5d_pct",
-      "tech.ret_60d_pct"
-     ]
-    },
-    {
-     "text": "评级、宏观事件与财报日历均数据缺失，且下跌原因未能通过联网检索获取，短期抛压背后的潜在风险尚不明确。",
-     "evidence": [
-      "analyst.note",
-      "macro.note",
-      "catalysts.note",
-      "oversold.why_fell"
-     ]
-    }
-   ],
-   "risk": {
-    "max_position_pct": 2.0,
-    "overlap_with": [],
-    "note": "中性：等待更明确信号"
-   },
-   "price": 132.5,
-   "drawdown_pct": -65.1,
-   "rsi": 35.1,
-   "ret5_pct": -3.3,
-   "passed": 4,
-   "criteria": [
-    {
-     "label": "营收同比 ≥ 10%",
-     "value": 78.5,
-     "ok": true
-    },
-    {
-     "label": "毛利率 ≥ 40%",
-     "value": 68.3,
-     "ok": true
-    },
-    {
-     "label": "年度自由现金流为正",
-     "value": 119.2,
-     "ok": true
-    },
-    {
-     "label": "股份稀释 ≤ 3%",
-     "value": 0.6,
-     "ok": true
-    }
-   ],
-   "buy_low": 122.55,
-   "buy_high": 132.5,
-   "stop": 102.66,
-   "qty": 75,
-   "cost_usd": 9938,
-   "why_fell": "未能联网检索下跌原因（Gemini 接口（gemini-4-hydrogen）HTTP 429：{   \"error\": {     \"cod）"
-  },
-  {
    "ok": false,
-   "ticker": "FICO",
-   "errors": [
-    "evidence 字段不存在: fund",
-    "evidence 字段不存在: oversold",
-    "evidence 字段不存在: tech",
-    "evidence 字段不存在: tech",
-    "evidence 字段不存在: oversold",
-    "evidence 字段不存在: oversold"
-   ],
-   "price": 625.23,
-   "drawdown_pct": -64.7,
-   "rsi": 39.6,
-   "ret5_pct": -5.0,
-   "passed": 4,
-   "criteria": [
-    {
-     "label": "营收同比 ≥ 10%",
-     "value": 22.6,
-     "ok": true
-    },
-    {
-     "label": "毛利率 ≥ 40%",
-     "value": 75.0,
-     "ok": true
-    },
-    {
-     "label": "年度自由现金流为正",
-     "value": 1069.9,
-     "ok": true
-    },
-    {
-     "label": "股份稀释 ≤ 3%",
-     "value": -6.4,
-     "ok": true
-    }
-   ],
-   "buy_low": 599.42,
-   "buy_high": 625.23,
-   "stop": 547.79,
-   "qty": 15,
-   "cost_usd": 9378,
-   "why_fell": "未能联网检索下跌原因（Gemini 接口（gemini-4-hydrogen）HTTP 429：{   \"error\": {     \"cod）"
-  },
-  {
-   "ok": true,
    "ticker": "RH",
-   "id": 124,
-   "direction": "neutral",
-   "confidence": 0.5,
-   "source": "oversold",
-   "summary": "尽管技术指标处于极度超卖状态且现金流为正，但整体均线呈强烈空头排列且多项关键数据源显示数据缺失，预计短期价格偏向震荡。",
-   "bull": [
-    {
-     "text": "公司营收同比增长 38.3%，自由现金流为 252.4 百万美元，且超卖指标 RSI 降至 9.44，存在超卖反弹需求。",
-     "evidence": [
-      "fund.revenue_yoy_pct",
-      "fund.fcf_annual_usd_m",
-      "tech.rsi14"
-     ]
-    }
+   "errors": [
+    "数字 14 在快照中找不到",
+    "数字 50 在快照中找不到",
+    "数字 200 在快照中找不到",
+    "数字 60 在快照中找不到"
    ],
-   "bear": [
-    {
-     "text": "股价 56.18 显著低于均线 110.41 与 136.38，区间回报率为 -53.98%，最大回撤达 -75.9%，下行趋势强烈；据联网检索，未经核实，下跌原因检索异常。",
-     "evidence": [
-      "price",
-      "tech.sma50",
-      "tech.sma200",
-      "tech.ret_60d_pct",
-      "oversold.drawdown_pct",
-      "oversold.why_fell"
-     ]
-    }
-   ],
-   "risk": {
-    "max_position_pct": 2.0,
-    "overlap_with": [],
-    "note": "中性：等待更明确信号"
-   },
-   "price": 56.18,
-   "drawdown_pct": -75.9,
-   "rsi": 9.4,
-   "ret5_pct": -0.4,
+   "price": 56.89,
+   "drawdown_pct": -75.6,
+   "rsi": 11.2,
+   "ret5_pct": -5.0,
    "passed": 3,
    "criteria": [
     {
@@ -702,26 +333,73 @@
      "ok": true
     }
    ],
-   "buy_low": 53.0,
-   "buy_high": 56.18,
-   "stop": 46.63,
-   "qty": 177,
-   "cost_usd": 9944,
+   "buy_low": 53.66,
+   "buy_high": 56.89,
+   "stop": 47.21,
+   "qty": 175,
+   "cost_usd": 9956,
    "why_fell": "未能联网检索下跌原因（Gemini 接口（gemini-3-flash-preview）HTTP 429：{   \"error\": {    ）"
   },
   {
-   "ok": false,
+   "ok": true,
    "ticker": "ACMR",
-   "errors": [
-    "数字 14 在快照中找不到",
-    "数字 50 在快照中找不到",
-    "数字 200 在快照中找不到",
-    "数字 60 在快照中找不到"
+   "id": 128,
+   "direction": "bear",
+   "confidence": 0.53,
+   "source": "oversold",
+   "summary": "尽管营收增长且技术指标进入超跌区，但股价深陷下降趋势且现金流为负，短期走势依然看淡。",
+   "bull": [
+    {
+     "text": "营收同比增长 39.0，毛利率为 45.3，基本面仍具一定支撑。",
+     "evidence": [
+      "fund.revenue_yoy_pct",
+      "fund.gross_margin_pct"
+     ]
+    },
+    {
+     "text": "符合 3 项超跌标准，且 RSI 指标为 36.9，存在技术性反弹空间。",
+     "evidence": [
+      "oversold.criteria_passed",
+      "oversold.rsi"
+     ]
+    }
    ],
-   "price": 36.74,
-   "drawdown_pct": -71.0,
-   "rsi": 32.0,
-   "ret5_pct": 1.8,
+   "bear": [
+    {
+     "text": "股价 36.59 远低于均线值 44.9 和 65.79，处于明显的下降趋势。",
+     "evidence": [
+      "price",
+      "tech.sma50",
+      "tech.sma200"
+     ]
+    },
+    {
+     "text": "回报率为 -54.78，且年度自由现金流为 -66.6，财务压力较大。",
+     "evidence": [
+      "tech.ret_60d_pct",
+      "fund.fcf_annual_usd_m"
+     ]
+    },
+    {
+     "text": "分析师评级数据缺失，宏观事件数据缺失，财报日历数据缺失；据联网检索，未经核实，未能联网检索下跌原因。",
+     "evidence": [
+      "analyst.note",
+      "macro.note",
+      "catalysts.note",
+      "oversold.why_fell"
+     ]
+    }
+   ],
+   "risk": {
+    "max_position_pct": 2.0,
+    "overlap_with": [],
+    "note": "看空：不建议新买入，已持有可考虑减仓",
+    "stop": 43.77
+   },
+   "price": 36.59,
+   "drawdown_pct": -71.2,
+   "rsi": 36.9,
+   "ret5_pct": -11.6,
    "passed": 3,
    "criteria": [
     {
@@ -745,55 +423,134 @@
      "ok": true
     }
    ],
-   "buy_low": 34.3,
-   "buy_high": 36.74,
-   "stop": 29.43,
-   "qty": 272,
-   "cost_usd": 9993,
-   "why_fell": "未能联网检索下跌原因（Gemini 接口（gemini-3.5-flash）HTTP 429：{   \"error\": {     \"code）"
+   "buy_low": 34.2,
+   "buy_high": 36.59,
+   "stop": 29.41,
+   "qty": 273,
+   "cost_usd": 9989,
+   "why_fell": "未能联网检索下跌原因（Gemini 接口（gemini-3-flash-preview）HTTP 429：{   \"error\": {    ）"
   },
   {
    "ok": false,
-   "ticker": "CRDO",
+   "ticker": "SNDK",
    "errors": [
-    "数字 5 在快照中找不到",
-    "数字 50 在快照中找不到",
-    "数字 200 在快照中找不到",
-    "数字 60 在快照中找不到"
+    "TimeoutError: The read operation timed out"
    ],
-   "price": 93.31,
-   "drawdown_pct": -69.2,
-   "rsi": 37.3,
-   "ret5_pct": 10.7,
+   "price": 87.46,
+   "drawdown_pct": -70.0,
+   "rsi": 36.4,
+   "ret5_pct": -9.4,
    "passed": 3,
    "criteria": [
     {
      "label": "营收同比 ≥ 10%",
-     "value": 101.5,
+     "value": 377.9,
      "ok": true
     },
     {
      "label": "毛利率 ≥ 40%",
-     "value": 63.9,
+     "value": 85.0,
      "ok": true
     },
     {
      "label": "年度自由现金流为正",
-     "value": 407.0,
+     "value": 11494.0,
      "ok": true
     },
     {
      "label": "股份稀释 ≤ 3%",
-     "value": 3.9,
+     "value": 6.9,
      "ok": false
     }
    ],
-   "buy_low": 85.53,
-   "buy_high": 93.31,
-   "stop": 69.98,
-   "qty": 107,
-   "cost_usd": 9984,
-   "why_fell": "未能联网检索下跌原因（Gemini 接口（gemini-3.5-flash）HTTP 429：{   \"error\": {     \"code）"
+   "buy_low": 80.61,
+   "buy_high": 87.46,
+   "stop": 66.92,
+   "qty": 114,
+   "cost_usd": 9970,
+   "why_fell": "未能联网检索下跌原因（Gemini 接口（gemini-3-flash-preview）HTTP 429：{   \"error\": {    ）"
+  },
+  {
+   "ok": false,
+   "ticker": "UPWK",
+   "errors": [
+    "数字 14 在快照中找不到",
+    "数字 50 在快照中找不到",
+    "数字 200 在快照中找不到"
+   ],
+   "price": 7.05,
+   "drawdown_pct": -68.1,
+   "rsi": 36.6,
+   "ret5_pct": 0.0,
+   "passed": 3,
+   "criteria": [
+    {
+     "label": "营收同比 ≥ 10%",
+     "value": -8.0,
+     "ok": false
+    },
+    {
+     "label": "毛利率 ≥ 40%",
+     "value": 76.1,
+     "ok": true
+    },
+    {
+     "label": "年度自由现金流为正",
+     "value": 242.5,
+     "ok": true
+    },
+    {
+     "label": "股份稀释 ≤ 3%",
+     "value": -1.7,
+     "ok": true
+    }
+   ],
+   "buy_low": 6.82,
+   "buy_high": 7.05,
+   "stop": 6.37,
+   "qty": 1418,
+   "cost_usd": 9997,
+   "why_fell": "未能联网检索下跌原因（Gemini 接口（gemini-3-flash-preview）HTTP 429：{   \"error\": {    ）"
+  },
+  {
+   "ok": false,
+   "ticker": "HIMS",
+   "errors": [
+    "TimeoutError: The read operation timed out"
+   ],
+   "price": 13.26,
+   "drawdown_pct": -65.4,
+   "rsi": 33.9,
+   "ret5_pct": 2.1,
+   "passed": 3,
+   "criteria": [
+    {
+     "label": "营收同比 ≥ 10%",
+     "value": 48.6,
+     "ok": true
+    },
+    {
+     "label": "毛利率 ≥ 40%",
+     "value": 57.2,
+     "ok": true
+    },
+    {
+     "label": "年度自由现金流为正",
+     "value": 300.0,
+     "ok": true
+    },
+    {
+     "label": "股份稀释 ≤ 3%",
+     "value": 9.0,
+     "ok": false
+    }
+   ],
+   "buy_low": 12.54,
+   "buy_high": 13.26,
+   "stop": 11.09,
+   "qty": 754,
+   "cost_usd": 9998,
+   "why_fell": "未能联网检索下跌原因（Gemini 接口（gemini-3-flash-preview）HTTP 429：{   \"error\": {    ）"
   }
  ],
  "account": {
@@ -1170,9 +927,9 @@
     "group": "system",
     "shares": 171,
     "cost": 58.16,
-    "price": 58.8,
-    "pnl_pct": 1.1,
-    "pnl_usd": 109.44,
+    "price": 59.14,
+    "pnl_pct": 1.69,
+    "pnl_usd": 167.58,
     "opened": "2026-12-03"
    },
    {
@@ -1180,9 +937,9 @@
     "group": "oversold",
     "shares": 438,
     "cost": 22.8,
-    "price": 21.49,
-    "pnl_pct": -5.75,
-    "pnl_usd": -573.78,
+    "price": 21.76,
+    "pnl_pct": -4.56,
+    "pnl_usd": -455.52,
     "opened": "2026-12-03"
    },
    {
@@ -1190,9 +947,9 @@
     "group": "system",
     "shares": 250,
     "cost": 39.87,
-    "price": 38.02,
-    "pnl_pct": -4.64,
-    "pnl_usd": -462.5,
+    "price": 38.13,
+    "pnl_pct": -4.36,
+    "pnl_usd": -435.0,
     "opened": "2026-12-04"
    },
    {
@@ -1200,9 +957,9 @@
     "group": "system",
     "shares": 98,
     "cost": 101.1,
-    "price": 96.52,
-    "pnl_pct": -4.53,
-    "pnl_usd": -448.84,
+    "price": 96.94,
+    "pnl_pct": -4.11,
+    "pnl_usd": -407.68,
     "opened": "2026-12-08"
    },
    {
@@ -1210,9 +967,9 @@
     "group": "oversold",
     "shares": 15,
     "cost": 644.11,
-    "price": 625.23,
-    "pnl_pct": -2.93,
-    "pnl_usd": -283.2,
+    "price": 635.17,
+    "pnl_pct": -1.39,
+    "pnl_usd": -134.1,
     "opened": "2026-12-08"
    },
    {
@@ -1220,9 +977,9 @@
     "group": "system",
     "shares": 206,
     "cost": 48.45,
-    "price": 45.91,
-    "pnl_pct": -5.24,
-    "pnl_usd": -523.24,
+    "price": 46.01,
+    "pnl_pct": -5.04,
+    "pnl_usd": -502.64,
     "opened": "2026-12-09"
    },
    {
@@ -1230,9 +987,9 @@
     "group": "system",
     "shares": 31,
     "cost": 312.59,
-    "price": 311.17,
-    "pnl_pct": -0.45,
-    "pnl_usd": -44.02,
+    "price": 316.52,
+    "pnl_pct": 1.26,
+    "pnl_usd": 121.83,
     "opened": "2026-12-09"
    },
    {
@@ -1240,9 +997,9 @@
     "group": "oversold",
     "shares": 106,
     "cost": 94.24,
-    "price": 93.31,
-    "pnl_pct": -0.99,
-    "pnl_usd": -98.58,
+    "price": 94.15,
+    "pnl_pct": -0.1,
+    "pnl_usd": -9.54,
     "opened": "2026-12-09"
    },
    {
@@ -1250,9 +1007,9 @@
     "group": "oversold",
     "shares": 56,
     "cost": 178.0,
-    "price": 179.83,
-    "pnl_pct": 1.03,
-    "pnl_usd": 102.48,
+    "price": 179.63,
+    "pnl_pct": 0.92,
+    "pnl_usd": 91.28,
     "opened": "2026-12-09"
    },
    {
@@ -1260,9 +1017,9 @@
     "group": "oversold",
     "shares": 1567,
     "cost": 6.38,
-    "price": 6.61,
-    "pnl_pct": 3.61,
-    "pnl_usd": 360.41,
+    "price": 7.04,
+    "pnl_pct": 10.34,
+    "pnl_usd": 1034.22,
     "opened": "2026-12-09"
    }
   ],
@@ -1319,6 +1076,34 @@
   "voo_pct": -1.97
  },
  "log": [
+  {
+   "created_at": "2026-12-25T03:13:52+00:00",
+   "ticker": "ACMR",
+   "direction": "bear",
+   "return_pct": null,
+   "hit": null
+  },
+  {
+   "created_at": "2026-12-25T02:56:30+00:00",
+   "ticker": "MU",
+   "direction": "bear",
+   "return_pct": null,
+   "hit": null
+  },
+  {
+   "created_at": "2026-12-25T02:48:56+00:00",
+   "ticker": "VOO",
+   "direction": "bull",
+   "return_pct": null,
+   "hit": null
+  },
+  {
+   "created_at": "2026-12-25T02:46:51+00:00",
+   "ticker": "QQQ",
+   "direction": "neutral",
+   "return_pct": null,
+   "hit": null
+  },
   {
    "created_at": "2026-12-24T03:19:38+00:00",
    "ticker": "RH",
@@ -1484,50 +1269,22 @@
    "created_at": "2026-12-19T02:01:45+00:00",
    "ticker": "UPWK",
    "direction": "neutral",
-   "return_pct": null,
-   "hit": null
+   "return_pct": 0.0,
+   "hit": 1
   },
   {
    "created_at": "2026-12-19T01:55:04+00:00",
    "ticker": "HUBS",
    "direction": "bull",
-   "return_pct": null,
-   "hit": null
+   "return_pct": -0.966,
+   "hit": 0
   },
   {
    "created_at": "2026-12-19T01:52:35+00:00",
    "ticker": "FICO",
    "direction": "bull",
-   "return_pct": null,
-   "hit": null
-  },
-  {
-   "created_at": "2026-12-19T01:47:58+00:00",
-   "ticker": "YMM",
-   "direction": "bull",
-   "return_pct": null,
-   "hit": null
-  },
-  {
-   "created_at": "2026-12-19T01:41:16+00:00",
-   "ticker": "IBM",
-   "direction": "bull",
-   "return_pct": null,
-   "hit": null
-  },
-  {
-   "created_at": "2026-12-19T01:40:45+00:00",
-   "ticker": "BBIO",
-   "direction": "bull",
-   "return_pct": null,
-   "hit": null
-  },
-  {
-   "created_at": "2026-12-19T01:32:52+00:00",
-   "ticker": "QQQ",
-   "direction": "neutral",
-   "return_pct": null,
-   "hit": null
+   "return_pct": 0.322,
+   "hit": 1
   }
  ]
 }
